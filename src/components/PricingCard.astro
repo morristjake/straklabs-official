@@ -10,6 +10,8 @@ export interface Props {
   ctaLabel: string;
   ctaHref: string;
   featured?: boolean;
+  currency?: string;
+  priceValue?: string;
 }
 
 const {
@@ -21,51 +23,87 @@ const {
   ctaLabel,
   ctaHref,
   featured = false,
+  currency,
+  priceValue,
 } = Astro.props;
+
+// Parse the price string ("$297") into currency + numeric parts when not explicitly provided.
+// Falls back to rendering the full `price` string if parsing fails.
+const parts = price ? price.split('$') : [];
+const parsedCurrency = currency ?? (parts.length > 1 ? '$' : '');
+const parsedValue = priceValue ?? (parts.length > 1 ? parts[1] : price);
+const hasSplitPrice = Boolean(parsedCurrency && parsedValue);
 ---
 
-<div
-  class={`relative flex flex-col rounded-card p-8 bg-bg-2 border ${
-    featured
-      ? 'border-blue/70 shadow-[0_0_0_1px_rgba(99,102,241,0.4),0_30px_80px_-20px_rgba(99,102,241,0.45)]'
-      : 'border-rule'
-  }`}
->
+<div class="relative flex w-full">
   {featured && (
-    <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-eyebrow uppercase text-white bg-gradient-primary shadow-btn">
-      Most Popular
+    <div
+      aria-hidden="true"
+      class="absolute -inset-px rounded-card bg-gradient-to-br from-blue/40 via-purple/30 to-blue/40 blur-xl opacity-60"
+    ></div>
+  )}
+
+  <div
+    class={`relative flex flex-col w-full rounded-card p-8 bg-bg-2 border ${
+      featured
+        ? 'border-blue/60 shadow-[0_0_0_1px_rgba(99,102,241,0.4),inset_0_1px_0_rgba(255,255,255,0.06),0_30px_80px_-20px_rgba(99,102,241,0.45)]'
+        : 'border-rule card-hover'
+    }`}
+  >
+    {featured && (
+      <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full text-eyebrow uppercase text-white bg-gradient-primary shadow-[0_4px_12px_-2px_rgba(99,102,241,0.6)] whitespace-nowrap">
+        Most Popular
+      </div>
+    )}
+
+    {badge && (
+      <div class="text-eyebrow uppercase text-blue-bright mb-2">{badge}</div>
+    )}
+
+    <h3 class="text-h3 text-ink">{name}</h3>
+    <p class="mt-1 text-small text-ink-2">{description}</p>
+
+    <div class="mt-6 flex items-baseline gap-1">
+      {hasSplitPrice ? (
+        <span class="flex items-baseline text-ink">
+          <span class="text-2xl align-top text-ink-2 mr-0.5 font-semibold">{parsedCurrency}</span>
+          <span class="text-5xl md:text-6xl font-bold tracking-tight">{parsedValue}</span>
+        </span>
+      ) : (
+        <span class="text-4xl md:text-5xl font-bold tracking-tight text-ink">{price}</span>
+      )}
+      <span class="text-small text-ink-3">one-time</span>
     </div>
-  )}
 
-  {badge && (
-    <div class="text-eyebrow uppercase text-blue mb-2">{badge}</div>
-  )}
+    <ul class="mt-6 flex flex-col gap-3 text-small text-ink-2">
+      {features.map((f) => (
+        <li class="flex items-start gap-2.5">
+          <span class="mt-0.5 inline-flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-green/15 text-green">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span>{f}</span>
+        </li>
+      ))}
+    </ul>
 
-  <h3 class="text-h3 text-ink">{name}</h3>
-  <p class="mt-1 text-small text-ink-2">{description}</p>
-
-  <div class="mt-6 flex items-baseline gap-1">
-    <span class="text-4xl md:text-5xl font-bold tracking-tight text-ink">{price}</span>
-    <span class="text-small text-ink-3">one-time</span>
-  </div>
-
-  <ul class="mt-6 flex flex-col gap-3 text-small text-ink-2">
-    {features.map((f) => (
-      <li class="flex items-start gap-2">
-        <svg aria-hidden="true" class="mt-0.5 flex-shrink-0 text-green" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-        <span>{f}</span>
-      </li>
-    ))}
-  </ul>
-
-  <div class="mt-8">
-    <Button
-      href={ctaHref}
-      variant={featured ? 'primary' : 'secondary'}
-      size="lg"
-      className="w-full"
-    >
-      {ctaLabel}
-    </Button>
+    <div class="mt-auto pt-8">
+      {featured ? (
+        <a
+          href={ctaHref}
+          class="btn-primary inline-flex w-full items-center justify-center gap-1.5 rounded-btn h-12 px-6 text-body-sm whitespace-nowrap"
+        >
+          {ctaLabel}
+        </a>
+      ) : (
+        <Button
+          href={ctaHref}
+          variant="secondary"
+          size="lg"
+          className="w-full"
+        >
+          {ctaLabel}
+        </Button>
+      )}
+    </div>
   </div>
 </div>

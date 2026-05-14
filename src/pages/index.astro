@@ -3,11 +3,38 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import EyebrowText from '../components/EyebrowText.astro';
-import GradientText from '../components/GradientText.astro';
 import Button from '../components/Button.astro';
 import Card from '../components/Card.astro';
 import FeatureGrid from '../components/FeatureGrid.astro';
 import DashboardPreview from '../components/DashboardPreview.astro';
+import { SITE } from '../lib/site';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+    logo: `${SITE.url}/favicon.svg`,
+    description: SITE.defaultDescription,
+    email: SITE.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '3252 Senasac Ave',
+      addressLocality: 'Long Beach',
+      addressRegion: 'CA',
+      postalCode: '90808',
+      addressCountry: 'US',
+    },
+    founder: { '@type': 'Person', name: 'Jake' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    url: SITE.url,
+  },
+];
 
 const trustBadges = [
   { icon: '🛡', label: '100% Verified', sub: 'Accurate & Reliable' },
@@ -61,6 +88,7 @@ const steps = [
 <BaseLayout
   title="StrakLabs — Hand-Verified B2B Leads"
   description="Hand-verified B2B lead lists in narrow niches. One-time CSV downloads, instant delivery, under 5% bounce guaranteed. From Long Beach, CA."
+  jsonLd={jsonLd}
 >
   {/* Section A — Hero */}
   <section class="relative overflow-hidden bg-bg">
@@ -68,28 +96,40 @@ const steps = [
       class="pointer-events-none absolute inset-0 bg-glow-soft opacity-80"
       aria-hidden="true"
     ></div>
-    <div class="relative max-w-content mx-auto px-6 lg:px-8 pt-20 md:pt-28 pb-16 md:pb-24">
+    <div
+      class="pointer-events-none absolute inset-0 dot-grid opacity-30"
+      aria-hidden="true"
+    ></div>
+    <div class="relative max-w-content mx-auto px-6 lg:px-8 pt-16 md:pt-24 pb-12 md:pb-20">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <div class="reveal max-w-prose">
-          <EyebrowText>B2B LEADS THAT DRIVE REVENUE</EyebrowText>
+        <div class="reveal reveal-stagger max-w-prose">
+          <EyebrowText>
+            <span class="h-1.5 w-1.5 rounded-full bg-blue-bright inline-block mr-2 align-middle"></span>
+            B2B LEADS THAT DRIVE REVENUE
+          </EyebrowText>
           <h1 class="mt-4 text-display-sm md:text-display text-ink">
             <span class="block">Hand-Verified B2B Leads.</span>
-            <GradientText as="span" className="block">Delivered. Close More Deals.</GradientText>
+            <span class="block gradient-text">Delivered. Close More Deals.</span>
           </h1>
           <p class="mt-6 text-body-sm md:text-body text-ink-2 leading-relaxed">
             StrakLabs delivers accurate, verified, intent-rich B2B leads so your sales team can focus on what matters — closing deals.
           </p>
 
           <div class="mt-8 flex flex-wrap gap-3">
-            <Button href="/pricing#products" variant="primary" size="lg">Get Started →</Button>
+            <a
+              href="/pricing#products"
+              class="btn-primary inline-flex items-center justify-center gap-2 px-6 h-12 rounded-btn text-body-sm font-semibold"
+            >
+              Get Started →
+            </a>
             <Button href="/pricing" variant="secondary" size="lg">View Pricing</Button>
           </div>
 
-          <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-4">
+          <ul class="mt-10 flex flex-wrap gap-2.5 sm:gap-3">
             {trustBadges.map((badge) => (
-              <li class="flex items-start gap-3">
-                <span class="text-xl leading-none mt-0.5" aria-hidden="true">{badge.icon}</span>
-                <span class="flex flex-col">
+              <li class="bg-bg-2 border border-rule rounded-full px-3.5 py-2 flex items-center gap-2">
+                <span class="text-base leading-none" aria-hidden="true">{badge.icon}</span>
+                <span class="flex flex-col sm:flex-row sm:items-center sm:gap-1.5 leading-tight">
                   <span class="text-small font-semibold text-ink">{badge.label}</span>
                   <span class="text-[12px] text-ink-3">{badge.sub}</span>
                 </span>
@@ -114,7 +154,7 @@ const steps = [
         align="center"
       />
     </div>
-    <div class="mt-12 md:mt-16">
+    <div class="mt-10 md:mt-14">
       <FeatureGrid features={valueProps} columns={5} />
     </div>
   </Section>
@@ -122,7 +162,7 @@ const steps = [
   {/* Section C — Two-Panel Feature */}
   <Section bg="default" id="solutions-preview">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
-      <Card className="reveal flex flex-col">
+      <Card className="reveal card-hover flex flex-col">
         <h3 class="text-h3-sm md:text-h3 text-ink">Fuel Your Sales Engine</h3>
         <p class="mt-3 text-body-sm text-ink-2 leading-relaxed">
           Whether you need a one-time list or a steady flow of leads, we have a solution for your business.
@@ -145,7 +185,7 @@ const steps = [
         </div>
       </Card>
 
-      <Card highlighted className="reveal flex flex-col">
+      <Card highlighted className="reveal card-hover flex flex-col">
         <h3 class="text-h3-sm md:text-h3 text-ink">Our Guarantee</h3>
 
         <ul class="mt-6 flex flex-col gap-3">
@@ -162,7 +202,11 @@ const steps = [
           ))}
         </ul>
 
-        <blockquote class="mt-8 border-l-2 border-blue pl-4 italic text-body-sm text-ink-2 leading-relaxed">
+        <blockquote class="mt-8 border-l-2 border-blue pl-4 italic text-body-sm text-ink-2 leading-relaxed relative">
+          <span
+            class="block text-4xl text-blue-bright/70 leading-none mb-1 not-italic font-serif"
+            aria-hidden="true"
+          >“</span>
           Every list ships with a bounce-rate guarantee. If more than 5% of emails fail to deliver, you get replacements or a refund. No forms, no friction.
         </blockquote>
         <p class="mt-3 text-small font-semibold text-ink not-italic">— Jake, Founder</p>
@@ -180,9 +224,11 @@ const steps = [
     <ol class="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
       {steps.map((step) => (
         <li class="reveal">
-          <Card className="h-full flex flex-col">
+          <Card className="card-hover h-full flex flex-col">
             <div class="flex items-center justify-between">
-              <span class="text-eyebrow uppercase text-blue">Step {step.number}</span>
+              <span class="bg-gradient-primary text-white h-9 w-9 rounded-lg inline-flex items-center justify-center text-small font-bold">
+                {step.number}
+              </span>
               <span class="text-2xl leading-none" aria-hidden="true">{step.icon}</span>
             </div>
             <h3 class="mt-4 text-h3-sm md:text-h3 text-ink">{step.title}</h3>
@@ -200,7 +246,11 @@ const steps = [
   {/* Section E — Final CTA Strip */}
   <Section bg="default" id="cta" className="relative overflow-hidden">
     <div
-      class="pointer-events-none absolute inset-0 bg-glow-soft opacity-60"
+      class="pointer-events-none absolute inset-0 bg-glow-soft opacity-70"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute inset-0 dot-grid opacity-20"
       aria-hidden="true"
     ></div>
     <div class="relative reveal text-center max-w-3xl mx-auto">
@@ -211,7 +261,12 @@ const steps = [
         Get high-quality B2B leads delivered to your inbox.
       </p>
       <div class="mt-8 flex justify-center">
-        <Button href="/pricing#products" variant="primary" size="lg">Get Started Today →</Button>
+        <a
+          href="/pricing#products"
+          class="btn-primary inline-flex items-center justify-center gap-2 px-7 h-12 rounded-btn text-body-sm font-semibold shadow-btn-hover"
+        >
+          Get Started Today →
+        </a>
       </div>
     </div>
   </Section>

@@ -8,7 +8,10 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "assets": "node scripts/build-assets.mjs",
+    "lighthouse": "node scripts/run-lighthouse.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
@@ -17,5 +20,12 @@
     "astro": "^4.16.18",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.3"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "^5.2.8",
+    "chrome-launcher": "^1.2.1",
+    "lighthouse": "^13.3.0",
+    "playwright": "^1.60.0",
+    "sharp": "^0.34.5"
   }
 }

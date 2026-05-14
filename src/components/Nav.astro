@@ -2,27 +2,38 @@
 import { NAV_LINKS, SITE } from '../lib/site';
 
 const { pathname } = Astro.url;
+const isActive = (href: string) => {
+  if (href === '/') return pathname === '/' || pathname === '';
+  return pathname === href || pathname === href + '/' || pathname.startsWith(href + '/');
+};
 ---
 
-<header class="sticky top-0 z-50 backdrop-blur-md bg-bg/80 border-b border-rule">
+<header class="sticky top-0 z-50 backdrop-blur-xl bg-bg/75 border-b border-rule">
   <div class="max-w-content mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
-    <a href="/" class="flex items-center gap-2 font-bold text-ink text-lg tracking-tight">
-      <span aria-hidden="true" class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-gradient-primary text-white text-sm font-bold">S</span>
-      <span>{SITE.name}</span>
+    <a href="/" class="flex items-center gap-2.5 font-bold text-ink text-lg tracking-tight" aria-label="StrakLabs home">
+      <span aria-hidden="true" class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-primary shadow-[0_1px_0_rgba(255,255,255,0.15)_inset,0_6px_16px_-8px_rgba(99,102,241,0.6)]">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M44 22 Q44 18 38 18 L26 18 Q20 18 20 24 Q20 30 26 30 L38 30 Q44 30 44 36 Q44 42 38 42 L20 42"/>
+        </svg>
+      </span>
+      <span class="tracking-[-0.02em]">Strak<span class="text-ink-2">Labs</span></span>
     </a>
 
     <nav aria-label="Primary" class="desktop-only">
       <ul class="flex items-center gap-1">
         {NAV_LINKS.map((link) => {
-          const isActive = pathname === link.href || pathname === link.href + '/';
+          const active = isActive(link.href);
           return (
             <li>
               <a
                 href={link.href}
-                class={`px-3 py-2 text-small rounded-md transition-colors ${isActive ? 'text-ink' : 'text-ink-2 hover:text-ink'}`}
-                aria-current={isActive ? 'page' : undefined}
+                class={`relative px-3 py-2 text-small rounded-md transition-colors ${active ? 'text-ink' : 'text-ink-2 hover:text-ink'}`}
+                aria-current={active ? 'page' : undefined}
               >
                 {link.label}
+                {active && (
+                  <span aria-hidden="true" class="absolute left-3 right-3 -bottom-[14px] h-[2px] rounded-full bg-gradient-primary"></span>
+                )}
               </a>
             </li>
           );
@@ -33,16 +44,16 @@ const { pathname } = Astro.url;
     <div class="desktop-only">
       <a
         href="/pricing#products"
-        class="inline-flex items-center gap-1.5 px-4 h-10 rounded-btn bg-gradient-primary text-white text-small font-semibold shadow-btn hover:shadow-btn-hover transition-shadow"
+        class="btn-primary inline-flex items-center gap-1.5 px-4 h-10 rounded-btn text-small"
       >
         Get Started
-        <span aria-hidden="true">→</span>
+        <span aria-hidden="true" class="-mr-0.5">→</span>
       </a>
     </div>
 
     <button
       type="button"
-      class="mobile-only inline-flex items-center justify-center h-10 w-10 rounded-md border border-rule text-ink"
+      class="mobile-only inline-flex items-center justify-center h-11 w-11 rounded-md border border-rule text-ink transition-colors hover:bg-bg-2"
       aria-label="Open menu"
       aria-expanded="false"
       aria-controls="mobile-menu"
@@ -60,20 +71,33 @@ const { pathname } = Astro.url;
     </button>
   </div>
 
-  <div id="mobile-menu" class="mobile-only hidden border-t border-rule bg-bg-2">
+  <div
+    id="mobile-menu"
+    class="mobile-only overflow-hidden border-t border-rule bg-bg-2 transition-[max-height,opacity] duration-300 ease-out"
+    style="max-height:0;opacity:0"
+    aria-hidden="true"
+  >
     <nav aria-label="Mobile" class="px-6 py-4">
       <ul class="flex flex-col gap-1">
-        {NAV_LINKS.map((link) => (
-          <li>
-            <a href={link.href} class="block px-2 py-3 text-ink text-body-sm border-b border-rule-2">
-              {link.label}
-            </a>
-          </li>
-        ))}
+        {NAV_LINKS.map((link) => {
+          const active = isActive(link.href);
+          return (
+            <li>
+              <a
+                href={link.href}
+                class={`flex items-center justify-between px-3 py-3 rounded-md text-body-sm font-medium ${active ? 'bg-bg-3 text-ink' : 'text-ink-2 hover:text-ink hover:bg-bg-3/60'}`}
+                aria-current={active ? 'page' : undefined}
+              >
+                <span>{link.label}</span>
+                {active && <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-gradient-primary"></span>}
+              </a>
+            </li>
+          );
+        })}
         <li class="pt-3">
           <a
             href="/pricing#products"
-            class="block text-center px-4 py-3 rounded-btn bg-gradient-primary text-white font-semibold"
+            class="btn-primary block text-center px-4 py-3 rounded-btn font-semibold"
           >
             Get Started →
           </a>
@@ -89,21 +113,35 @@ const { pathname } = Astro.url;
   const iconOpen = toggle?.querySelector('.menu-icon-open');
   const iconClose = toggle?.querySelector('.menu-icon-close');
 
+  function openMenu() {
+    if (!menu || !toggle) return;
+    menu.style.maxHeight = menu.scrollHeight + 'px';
+    menu.style.opacity = '1';
+    menu.setAttribute('aria-hidden', 'false');
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-label', 'Close menu');
+    iconOpen?.classList.add('hidden');
+    iconClose?.classList.remove('hidden');
+  }
+
+  function closeMenu() {
+    if (!menu || !toggle) return;
+    menu.style.maxHeight = '0';
+    menu.style.opacity = '0';
+    menu.setAttribute('aria-hidden', 'true');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open menu');
+    iconOpen?.classList.remove('hidden');
+    iconClose?.classList.add('hidden');
+  }
+
   toggle?.addEventListener('click', () => {
-    if (!menu) return;
-    const isHidden = menu.classList.contains('hidden');
-    if (isHidden) {
-      menu.classList.remove('hidden');
-      toggle.setAttribute('aria-expanded', 'true');
-      toggle.setAttribute('aria-label', 'Close menu');
-      iconOpen?.classList.add('hidden');
-      iconClose?.classList.remove('hidden');
-    } else {
-      menu.classList.add('hidden');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Open menu');
-      iconOpen?.classList.remove('hidden');
-      iconClose?.classList.add('hidden');
-    }
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    if (expanded) closeMenu();
+    else openMenu();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') closeMenu();
   });
 </script>

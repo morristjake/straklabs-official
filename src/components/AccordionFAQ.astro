@@ -12,20 +12,25 @@ export interface Props {
 const { items, className = '' } = Astro.props;
 ---
 
-<div class={`flex flex-col gap-3 ${className}`}>
+<div class={`faq-root flex flex-col gap-3 ${className}`}>
   {items.map((item, i) => (
-    <details class="group bg-bg-2 border border-rule rounded-card" name="faq" open={i === 0}>
-      <summary class="list-none cursor-pointer p-5 md:p-6 flex items-center justify-between gap-4 text-ink font-semibold text-body-sm md:text-body">
+    <details class={`faq-item bg-bg-2 border border-rule rounded-card${i === 0 ? ' is-open' : ''}`} open={i === 0}>
+      <summary
+        class="faq-summary list-none cursor-pointer p-5 md:p-6 flex items-center justify-between gap-4 text-ink font-semibold text-body-sm md:text-body"
+        aria-expanded={i === 0 ? 'true' : 'false'}
+      >
         <span>{item.q}</span>
         <span
           aria-hidden="true"
-          class="flex-shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full border border-rule text-ink-2 transition-transform group-open:rotate-45"
+          class="faq-icon flex-shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full border border-rule text-ink-2"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
         </span>
       </summary>
-      <div class="px-5 md:px-6 pb-5 md:pb-6 text-small md:text-body-sm text-ink-2 leading-relaxed">
-        {item.a}
+      <div class="faq-body">
+        <div class="px-5 md:px-6 pb-5 md:pb-6 text-small md:text-body-sm text-ink-2 leading-relaxed">
+          {item.a}
+        </div>
       </div>
     </details>
   ))}
@@ -35,4 +40,113 @@ const { items, className = '' } = Astro.props;
   details > summary::-webkit-details-marker {
     display: none;
   }
+  .faq-body {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 280ms ease, opacity 200ms ease;
+  }
+  .faq-item.is-open > .faq-body {
+    opacity: 1;
+  }
+  .faq-icon {
+    transition: transform 220ms ease, background-color 220ms ease, border-color 220ms ease;
+  }
+  .faq-item.is-open .faq-icon {
+    transform: rotate(45deg);
+  }
 </style>
+
+<script>
+  function initFaq() {
+    const roots = document.querySelectorAll<HTMLElement>('.faq-root');
+    roots.forEach((root) => {
+      if (root.dataset.faqInit === '1') return;
+      root.dataset.faqInit = '1';
+
+      const items = Array.from(root.querySelectorAll<HTMLDetailsElement>('.faq-item'));
+
+      const setOpen = (detail: HTMLDetailsElement, open: boolean) => {
+        const body = detail.querySelector<HTMLElement>('.faq-body');
+        const summary = detail.querySelector<HTMLElement>('.faq-summary');
+        if (!body) return;
+        if (open) {
+          detail.open = true;
+          detail.classList.add('is-open');
+          summary?.setAttribute('aria-expanded', 'true');
+          // measure scrollHeight after layout
+          body.style.maxHeight = body.scrollHeight + 'px';
+          body.style.opacity = '1';
+        } else {
+          detail.classList.remove('is-open');
+          summary?.setAttribute('aria-expanded', 'false');
+          body.style.maxHeight = '0px';
+          body.style.opacity = '0';
+          const onEnd = (e: TransitionEvent) => {
+            if (e.propertyName !== 'max-height') return;
+            if (!detail.classList.contains('is-open')) {
+              detail.open = false;
+            }
+            body.removeEventListener('transitionend', onEnd);
+          };
+          body.addEventListener('transitionend', onEnd);
+        }
+      };
+
+      // Initialize state for any items already marked open
+      items.forEach((detail) => {
+        const body = detail.querySelector<HTMLElement>('.faq-body');
+        if (!body) return;
+        if (detail.classList.contains('is-open') || detail.open) {
+          detail.open = true;
+          detail.classList.add('is-open');
+          // Defer to next frame so layout is ready
+          requestAnimationFrame(() => {
+            body.style.maxHeight = body.scrollHeight + 'px';
+            body.style.opacity = '1';
+          });
+        } else {
+          body.style.maxHeight = '0px';
+          body.style.opacity = '0';
+        }
+      });
+
+      items.forEach((detail) => {
+        const summary = detail.querySelector<HTMLElement>('.faq-summary');
+        if (!summary) return;
+        summary.addEventListener('click', (e) => {
+          e.preventDefault();
+          const isOpen = detail.classList.contains('is-open');
+          if (isOpen) {
+            setOpen(detail, false);
+          } else {
+            // close siblings (single-open behavior)
+            items.forEach((other) => {
+              if (other !== detail && other.classList.contains('is-open')) {
+                setOpen(other, false);
+              }
+            });
+            setOpen(detail, true);
+          }
+        });
+      });
+
+      // Recompute open item heights on resize so content reflow doesn't clip
+      window.addEventListener('resize', () => {
+        items.forEach((detail) => {
+          if (!detail.classList.contains('is-open')) return;
+          const body = detail.querySelector<HTMLElement>('.faq-body');
+          if (body) body.style.maxHeight = body.scrollHeight + 'px';
+        });
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFaq);
+  } else {
+    initFaq();
+  }
+  // Support Astro view transitions if present
+  document.addEventListener('astro:page-load', initFaq);
+</script>

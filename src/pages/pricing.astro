@@ -71,7 +71,7 @@ const tiers = [
   },
 ];
 
-const comparisonRows = [
+const compareRows = [
   { feature: 'Contact count', sampler: '~30', standard: '~150', premium: '~500 (tiered)' },
   { feature: 'Geographic coverage', sampler: 'Single metro', standard: 'Full state', premium: 'Full state' },
   { feature: 'Named decision-makers', sampler: '85%+', standard: '85%+', premium: '70%+ (rest tiered)' },
@@ -81,6 +81,12 @@ const comparisonRows = [
   { feature: 'Delivery speed', sampler: 'Instant', standard: 'Instant', premium: 'Instant' },
   { feature: 'Support level', sampler: 'Email', standard: 'Email', premium: 'Priority email' },
   { feature: 'Guarantee', sampler: '7-day', standard: '7-day + bounce', premium: '7-day + bounce' },
+] as const;
+
+const compareTiers = [
+  { key: 'sampler' as const, name: 'Sampler', highlighted: false },
+  { key: 'standard' as const, name: 'Standard', highlighted: true },
+  { key: 'premium' as const, name: 'Premium', highlighted: false },
 ];
 
 const comingSoon = [
@@ -152,6 +158,7 @@ const faqs = [
 
   {/* Pricing Tiers */}
   <Section bg="default" id="products">
+    <h2 class="sr-only">Pricing tiers</h2>
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
       {tiers.map((tier) => (
         <div class="reveal flex">
@@ -176,7 +183,8 @@ const faqs = [
       <SectionHeading title="Full Feature Comparison" />
     </div>
 
-    <div class="mt-12 md:mt-16 reveal">
+    {/* Desktop table */}
+    <div class="mt-12 md:mt-16 reveal hidden md:block">
       <div class="overflow-x-auto rounded-card border border-rule bg-bg-2">
         <table class="w-full min-w-[680px] text-left">
           <thead>
@@ -193,7 +201,7 @@ const faqs = [
             </tr>
           </thead>
           <tbody>
-            {comparisonRows.map((row, i) => (
+            {compareRows.map((row, i) => (
               <tr class={i % 2 === 1 ? 'bg-rule-2' : ''}>
                 <th scope="row" class="px-5 md:px-6 py-4 text-small text-ink-2 font-medium border-t border-rule">
                   {row.feature}
@@ -206,7 +214,40 @@ const faqs = [
           </tbody>
         </table>
       </div>
-      <p class="mt-3 text-small text-ink-3 md:hidden">Scroll horizontally to see all tiers →</p>
+    </div>
+
+    {/* Mobile stacked cards */}
+    <div class="mt-12 reveal flex md:hidden flex-col gap-5">
+      {compareTiers.map((tier) => (
+        <div class="relative">
+          {tier.highlighted && (
+            <div
+              aria-hidden="true"
+              class="absolute -inset-px rounded-card bg-gradient-to-br from-blue/40 via-purple/30 to-blue/40 opacity-60"
+            ></div>
+          )}
+          <article
+            class={`relative rounded-card bg-bg-2 p-6 ${
+              tier.highlighted ? 'border border-blue/60' : 'border border-rule'
+            }`}
+          >
+            <header class="flex items-baseline justify-between">
+              <h3 class="text-h3-sm text-ink">{tier.name}</h3>
+              {tier.highlighted && (
+                <span class="text-small text-blue-bright">Most Popular</span>
+              )}
+            </header>
+            <dl class="mt-4 divide-y divide-rule-2">
+              {compareRows.map((row) => (
+                <div class="flex justify-between gap-4 py-2.5 text-small">
+                  <dt class="text-ink-2">{row.feature}</dt>
+                  <dd class="text-ink font-medium text-right">{row[tier.key]}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        </div>
+      ))}
     </div>
   </Section>
 
@@ -220,36 +261,45 @@ const faqs = [
     </div>
 
     <div class="mt-12 md:mt-16 flex flex-col gap-6">
-      {/* Active niche card */}
-      <Card highlighted className="reveal">
-        <div class="flex flex-col md:flex-row md:items-start gap-6">
-          <div class="flex-shrink-0 flex items-start gap-4 md:gap-5">
-            <span class="text-4xl md:text-5xl leading-none" aria-hidden="true">🏢</span>
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="flex flex-wrap items-center gap-3">
-              <h3 class="text-h3-sm md:text-h3 text-ink">California Commercial Property Managers</h3>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green/15 border border-green/30 text-eyebrow uppercase text-green">
-                <span class="inline-block h-1.5 w-1.5 rounded-full bg-green" aria-hidden="true"></span>
-                Available Now
-              </span>
+      {/* Active niche card with gradient glow */}
+      <div class="relative reveal">
+        <div
+          aria-hidden="true"
+          class="absolute -inset-px rounded-card bg-gradient-to-br from-blue/40 via-purple/30 to-blue/40 blur-xl opacity-60"
+        ></div>
+        <div class="relative bg-bg-2 border border-blue/60 rounded-card p-6 md:p-8 shadow-[0_0_0_1px_rgba(99,102,241,0.4),inset_0_1px_0_rgba(255,255,255,0.06),0_30px_80px_-20px_rgba(99,102,241,0.45)]">
+          <div class="flex flex-col md:flex-row md:items-start gap-6">
+            <div class="flex-shrink-0 flex items-start gap-4 md:gap-5">
+              <span class="text-4xl md:text-5xl leading-none" aria-hidden="true">🏢</span>
             </div>
-            <p class="mt-3 text-body-sm text-ink-2 leading-relaxed">
-              Decision-makers at commercial PM firms across LA, OC, SD, SF, Sacramento, and the Inland Empire. Perfect for solar installers, commercial HVAC, roofing, cleaning services.
-            </p>
-            <div class="mt-5">
-              <Button href="#products" variant="primary" size="md">View tiers →</Button>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-3">
+                <h3 class="text-h3 md:text-h3 text-ink">California Commercial Property Managers</h3>
+                <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-green/15 border border-green/30 text-eyebrow uppercase text-green">
+                  <span class="relative inline-flex h-2 w-2">
+                    <span class="absolute inline-flex h-full w-full rounded-full bg-green opacity-75 animate-ping"></span>
+                    <span class="relative inline-flex h-2 w-2 rounded-full bg-green"></span>
+                  </span>
+                  Available Now
+                </span>
+              </div>
+              <p class="mt-3 text-body-sm text-ink-2 leading-relaxed">
+                Decision-makers at commercial PM firms across LA, OC, SD, SF, Sacramento, and the Inland Empire. Perfect for solar installers, commercial HVAC, roofing, cleaning services.
+              </p>
+              <div class="mt-5">
+                <Button href="#products" variant="primary" size="md">View tiers →</Button>
+              </div>
             </div>
           </div>
         </div>
-      </Card>
+      </div>
 
       {/* Coming soon grid */}
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {comingSoon.map((item) => (
-          <Card className="reveal flex flex-col h-full opacity-90">
+          <div class="reveal flex flex-col h-full rounded-card border border-rule bg-bg-2 p-6 md:p-8 opacity-70">
             <div class="flex items-start gap-4">
-              <span class="text-3xl leading-none" aria-hidden="true">{item.icon}</span>
+              <span class="text-3xl leading-none grayscale" aria-hidden="true">{item.icon}</span>
               <div class="flex-1 min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
                   <h4 class="text-body-sm md:text-body font-semibold text-ink">{item.label}</h4>
@@ -260,14 +310,14 @@ const faqs = [
                 <div class="mt-3">
                   <a
                     href={`mailto:jake@straklabs.com?subject=Notify%20me%20-%20${encodeURIComponent(item.niche)}`}
-                    class="text-small font-semibold text-blue-bright hover:text-ink transition-colors duration-150"
+                    class="link-underline text-small font-semibold text-blue-bright hover:text-ink transition-colors duration-150"
                   >
                     Notify me when ready →
                   </a>
                 </div>
               </div>
             </div>
-          </Card>
+          </div>
         ))}
       </div>
     </div>

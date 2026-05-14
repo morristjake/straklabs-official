@@ -11,8 +11,8 @@ export default {
         },
         ink: {
           DEFAULT: '#EEEEF8',
-          2: '#9898B8',
-          3: '#55556A',
+          2: '#A8A8C2',
+          3: '#9090A8',
         },
         blue: {
           DEFAULT: '#6366F1',
