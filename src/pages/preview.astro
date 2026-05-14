@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import EyebrowText from '../components/EyebrowText.astro';
+import GradientText from '../components/GradientText.astro';
+import StatCard from '../components/StatCard.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import AccordionFAQ from '../components/AccordionFAQ.astro';
+import PricingCard from '../components/PricingCard.astro';
+import DashboardPreview from '../components/DashboardPreview.astro';
+import CSVPreview from '../components/CSVPreview.astro';
+import ProcessTimeline from '../components/ProcessTimeline.astro';
+import { STRIPE_LINKS } from '../lib/site';
+
+const features = [
+  { icon: '🎯', title: 'Highly Targeted', body: 'Filter by industry, title, location.' },
+  { icon: '✓', title: '100% Verified', body: 'Every lead manually verified.' },
+  { icon: '📊', title: 'Intent-Rich Data', body: 'Engage active prospects.' },
+];
+
+const faqs = [
+  { q: 'Sample question one?', a: 'Sample answer one.' },
+  { q: 'Sample question two?', a: 'Sample answer two.' },
+];
+
+const csvRows = [
+  { company: 'Crown Commercial PM', city: 'Los Angeles', contact: '[REDACTED]', title: 'CEO', emailStatus: 'Verified', linkedin: 'View Profile' },
+  { company: 'HC&M Commercial Properties', city: 'San Francisco', contact: '[REDACTED]', title: 'President', emailStatus: 'Verified', linkedin: 'View Profile' },
+];
+
+const stages = [
+  { number: 'STAGE 01', title: 'SOURCE', body: 'We start where databases stop.', stat: '20+ sources cross-referenced' },
+  { number: 'STAGE 02', title: 'QUALIFY', body: 'Every company scored.', stat: '60–70% rejected' },
+];
+---
+
+<BaseLayout title="Component Preview" description="Internal preview" noindex={true}>
+  <section class="max-w-content mx-auto px-6 lg:px-8 py-16 space-y-20">
+    <header>
+      <EyebrowText>Internal</EyebrowText>
+      <h1 class="mt-2 text-display-sm md:text-display">Component <GradientText>Preview</GradientText></h1>
+      <p class="mt-3 text-body text-ink-2">All design primitives, in one place.</p>
+    </header>
+
+    <div>
+      <h2 class="text-h2-sm md:text-h2 text-ink mb-6">Buttons</h2>
+      <div class="flex flex-wrap items-center gap-3">
+        <Button variant="primary" size="sm">Primary sm</Button>
+        <Button variant="primary" size="md">Primary md</Button>
+        <Button variant="primary" size="lg">Primary lg →</Button>
+        <Button variant="secondary" size="md">Secondary</Button>
+        <Button variant="ghost" size="md">Ghost</Button>
+        <Button href="/" variant="primary" size="md">Link Button</Button>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="text-h2-sm md:text-h2 text-ink mb-6">Cards</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Card>
+          <h3 class="text-h3 text-ink">Default</h3>
+          <p class="mt-2 text-small text-ink-2">Regular card body.</p>
+        </Card>
+        <Card highlighted>
+          <h3 class="text-h3 text-ink">Highlighted</h3>
+          <p class="mt-2 text-small text-ink-2">Featured card.</p>
+        </Card>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="text-h2-sm md:text-h2 text-ink mb-6">Stat Cards</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <StatCard value="25,430" label="Total Leads" delta="+12.4%" />
+        <StatCard value="<5%" label="Bounce Rate" />
+        <StatCard value="85%+" label="Named Decision-Makers" />
+        <StatCard value="100%" label="Hand-Verified" />
+      </div>
+    </div>
+
+    <div>
+      <h2 class="text-h2-sm md:text-h2 text-ink mb-6">Feature Grid (3)</h2>
+      <FeatureGrid features={features} columns={3} />
+    </div>
+
+    <div>
+      <h2 class="text-h2-sm md:text-h2 text-ink mb-6">Accordion FAQ</h2>
+      <AccordionFAQ items={faqs} />
+    </div>
+
+    <div>
+      <h2 class="text-h2-sm md:text-h2 text-ink mb-6">Pricing Card</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <PricingCard
+          name="Sampler"
+          price="$47"
+          badge="Best for first-time buyers"
+          description="Test the data quality"
+          features={['~30 verified contacts', 'Single niche', '7-day guarantee']}
+          ctaLabel="Buy Sampler"
+          ctaHref={STRIPE_LINKS.sampler}
+        />
+        <PricingCard
+          name="Standard"
+          price="$297"
+          badge="Best value"
+          description="Hero product"
+          features={['~150 verified contacts', 'Full geographic coverage', '7-day guarantee']}
+          ctaLabel="Buy Standard"
+          ctaHref={STRIPE_LINKS.standard}
+          featured
+        />
+        <PricingCard
+          name="Premium"
+          price="$497"
+          badge="Best for agencies"
+          description="Max coverage"
+          features={['~500 contacts', 'Priority support', '7-day guarantee']}
+          ctaLabel="Buy Premium"
+          ctaHref={STRIPE_LINKS.premium}
+        />
+      </div>
+    </div>
+
+    <div>
+      <h2 class="text-h2-sm md:text-h2 text-ink mb-6">Dashboard Preview</h2>
+      <DashboardPreview />
+    </div>
+
+    <div>
+      <h2 class="text-h2-sm md:text-h2 text-ink mb-6">CSV Preview</h2>
+      <CSVPreview rows={csvRows} caption="Real CSV ships with names and email addresses unredacted." />
+    </div>
+
+    <div>
+      <h2 class="text-h2-sm md:text-h2 text-ink mb-6">Process Timeline</h2>
+      <ProcessTimeline stages={stages} />
+    </div>
+  </section>
+</BaseLayout>

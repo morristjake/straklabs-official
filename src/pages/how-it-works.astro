@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import EyebrowText from '../components/EyebrowText.astro';
+import GradientText from '../components/GradientText.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import ProcessTimeline from '../components/ProcessTimeline.astro';
+
+const stages = [
+  {
+    number: 'STAGE 01',
+    title: 'SOURCE',
+    body: "We start where the big databases stop. For each niche, we pull from Google Maps, industry directories, license databases, association rosters, and public records — sources that haven't been picked over by every Apollo competitor.",
+    stat: '20+ sources cross-referenced per list',
+  },
+  {
+    number: 'STAGE 02',
+    title: 'QUALIFY',
+    body: "Every company gets scored against the niche criteria. We visit websites, read about pages, and reject companies that don't fit. National chains, residential-only firms, dead businesses — all filtered out before they reach your list.",
+    stat: '60–70% of sourced companies get rejected',
+  },
+  {
+    number: 'STAGE 03',
+    title: 'ENRICH',
+    body: 'We hunt down the actual decision-maker. Owner, principal, operations director — whoever signs the checks. No "info@" generic inboxes unless we can\'t find the person, and we flag those clearly.',
+    stat: 'Named decision-maker on 85%+ of contacts',
+  },
+  {
+    number: 'STAGE 04',
+    title: 'VERIFY',
+    body: 'Every email gets validated through SMTP verification. We check MX records, mailbox existence, and catch-all status. Emails that fail get retried, then dropped if still bad.',
+    stat: '<5% bounce rate guaranteed',
+  },
+  {
+    number: 'STAGE 05',
+    title: 'DELIVER',
+    body: 'Clean CSV in your inbox within 60 seconds of purchase. Pre-formatted for Instantly, Smartlead, Apollo, or any outreach tool. First name and last name split. Ready to send.',
+    stat: '60-second delivery, fully automated',
+  },
+];
+
+const bigDb = [
+  'Built for enterprise SaaS sales at scale',
+  'Generic data covering millions of contacts',
+  'Thinnest in narrow regional verticals',
+  '$1,000+/month minimum spend',
+  'You do all the filtering yourself',
+];
+
+const cheapBrokers = [
+  'Outsourced data entry from overseas',
+  'Mostly recycled or scraped from old sources',
+  'High bounce rates (10–30%+ typical)',
+  'Quality varies wildly per seller',
+  'Often violates platform ToS',
+];
+
+const strakLabs = [
+  'Hand-built for one niche at a time',
+  'Sources the big databases ignore',
+  '<5% bounce guarantee',
+  'Founder-verified, not outsourced',
+  'Ready to use the moment it lands',
+];
+---
+
+<BaseLayout
+  title="How It Works — StrakLabs"
+  description="Inside the StrakLabs process: source, qualify, enrich, verify, deliver. How we build B2B lead lists by hand for narrow niches."
+>
+  <!-- Hero -->
+  <Section bg="default" className="overflow-hidden">
+    <div class="max-w-3xl reveal">
+      <EyebrowText>Our Process</EyebrowText>
+      <h1 class="mt-3 text-display-sm md:text-display text-ink">
+        How We Build Lists Others <GradientText>Can't</GradientText>
+      </h1>
+      <p class="mt-6 text-body-sm md:text-body text-ink-2 leading-relaxed max-w-prose">
+        Most data providers sell you the same recycled database. We hand-source every contact from scratch — for every list, every time.
+      </p>
+    </div>
+  </Section>
+
+  <!-- Process timeline -->
+  <Section bg="alt" id="process">
+    <div class="reveal">
+      <SectionHeading title="Our Five-Stage Build" />
+    </div>
+    <div class="mt-12 md:mt-16">
+      <ProcessTimeline stages={stages} />
+    </div>
+  </Section>
+
+  <!-- What makes us different -->
+  <Section bg="default" id="comparison">
+    <div class="reveal">
+      <SectionHeading title="Why Our Lists Beat the Big Databases" />
+    </div>
+
+    <div class="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Column 1: Big databases -->
+      <Card className="reveal flex flex-col h-full">
+        <h3 class="text-h3-sm md:text-h3 text-ink">Big databases <span class="text-ink-3 font-normal">(Apollo, ZoomInfo)</span></h3>
+        <ul class="mt-6 space-y-3 flex-1">
+          {bigDb.map((item) => (
+            <li class="flex items-start gap-3">
+              <span aria-hidden="true" class="mt-2 h-1 w-3 flex-shrink-0 rounded-full bg-ink-3"></span>
+              <span class="text-body-sm text-ink-2 leading-relaxed">{item}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 pt-6 border-t border-rule italic text-small text-ink-3">
+          "Great for breadth. Weak for depth."
+        </p>
+      </Card>
+
+      <!-- Column 2: Cheap brokers -->
+      <Card className="reveal flex flex-col h-full">
+        <h3 class="text-h3-sm md:text-h3 text-ink">Cheap list brokers <span class="text-ink-3 font-normal">(Fiverr, Upwork)</span></h3>
+        <ul class="mt-6 space-y-3 flex-1">
+          {cheapBrokers.map((item) => (
+            <li class="flex items-start gap-3">
+              <span aria-hidden="true" class="mt-2 h-1 w-3 flex-shrink-0 rounded-full bg-ink-3"></span>
+              <span class="text-body-sm text-ink-2 leading-relaxed">{item}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 pt-6 border-t border-rule italic text-small text-ink-3">
+          "Cheap upfront. Expensive in wasted sends."
+        </p>
+      </Card>
+
+      <!-- Column 3: StrakLabs (highlighted) -->
+      <Card highlighted className="reveal flex flex-col h-full relative">
+        <div class="inline-flex self-start items-center gap-2 px-3 py-1 rounded-full bg-blue/15 border border-blue/40 text-eyebrow uppercase text-blue-bright">
+          Our Approach
+        </div>
+        <h3 class="mt-4 text-h3-sm md:text-h3 text-ink">StrakLabs</h3>
+        <ul class="mt-6 space-y-3 flex-1">
+          {strakLabs.map((item) => (
+            <li class="flex items-start gap-3">
+              <span aria-hidden="true" class="mt-0.5 flex-shrink-0 text-green font-bold">✓</span>
+              <span class="text-body-sm text-ink leading-relaxed">{item}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 pt-6 border-t border-rule italic text-small text-ink-2">
+          "Built like a craft. Priced like a product."
+        </p>
+      </Card>
+    </div>
+  </Section>
+
+  <!-- Final CTA -->
+  <Section bg="alt" id="cta">
+    <div class="reveal max-w-3xl mx-auto text-center">
+      <h2 class="text-h2-sm md:text-h2 text-ink">See What's Inside Every List</h2>
+      <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+        Transparency over hype. Here's exactly what you get.
+      </p>
+      <div class="mt-8 flex justify-center">
+        <Button href="/our-data" variant="primary" size="lg">See the data →</Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

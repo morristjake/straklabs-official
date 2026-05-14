@@ -1,0 +1,32 @@
+---
+export interface Feature {
+  icon?: string;
+  title: string;
+  body: string;
+}
+
+export interface Props {
+  features: Feature[];
+  columns?: 2 | 3 | 4 | 5;
+  className?: string;
+}
+
+const { features, columns = 3, className = '' } = Astro.props;
+
+const colsMap: Record<number, string> = {
+  2: 'sm:grid-cols-2',
+  3: 'sm:grid-cols-2 lg:grid-cols-3',
+  4: 'sm:grid-cols-2 lg:grid-cols-4',
+  5: 'sm:grid-cols-2 lg:grid-cols-5',
+};
+---
+
+<div class={`grid grid-cols-1 ${colsMap[columns]} gap-6 ${className}`}>
+  {features.map((f) => (
+    <div class="bg-bg-2 border border-rule rounded-card p-6 md:p-7 reveal">
+      {f.icon && <div class="text-2xl mb-3" aria-hidden="true">{f.icon}</div>}
+      <h3 class="text-h3-sm md:text-h3 text-ink">{f.title}</h3>
+      <p class="mt-2 text-small text-ink-2 leading-relaxed">{f.body}</p>
+    </div>
+  ))}
+</div>

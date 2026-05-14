@@ -1,0 +1,218 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import EyebrowText from '../components/EyebrowText.astro';
+import GradientText from '../components/GradientText.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import DashboardPreview from '../components/DashboardPreview.astro';
+
+const trustBadges = [
+  { icon: '🛡', label: '100% Verified', sub: 'Accurate & Reliable' },
+  { icon: '🔒', label: 'Privacy Compliant', sub: 'CCPA & CAN-SPAM' },
+  { icon: '⚡', label: 'Fast Delivery', sub: 'Lists in 24–48 hours' },
+];
+
+const valueProps = [
+  { icon: '🎯', title: 'Highly Targeted', body: 'Filter by industry, title, location, company size, revenue, and more.' },
+  { icon: '✓', title: '100% Verified', body: 'Every lead is manually verified for accuracy and deliverability.' },
+  { icon: '📊', title: 'Intent-Rich Data', body: 'Engage prospects actively searching for solutions like yours.' },
+  { icon: '🛡', title: 'Fresh & Compliant', body: 'We follow strict data compliance standards you can trust.' },
+  { icon: '🎧', title: 'Dedicated Support', body: "Real humans. Real fast. We're here to help you succeed." },
+];
+
+const salesEngineRows = [
+  { icon: '🎯', title: 'One-Time Lists', body: 'Perfect for specific campaigns and quick wins.' },
+  { icon: '📋', title: 'Subscriptions', body: 'Consistent pipeline. Predictable growth.' },
+  { icon: '🔍', title: 'Custom Solutions', body: 'Tailored lead lists built for your ideal customer profile.' },
+];
+
+const guaranteeItems = [
+  'Accurate & Verified Leads',
+  'On-Time Delivery',
+  'Data Compliance Guaranteed',
+  '100% Satisfaction or Your Money Back',
+];
+
+const steps = [
+  {
+    number: '01',
+    icon: '🎯',
+    title: 'Define Your ICP',
+    body: 'Industry, geography, titles, and company size — tell us exactly who you want to reach.',
+  },
+  {
+    number: '02',
+    icon: '🔍',
+    title: 'We Build & Verify',
+    body: 'We source, enrich, and verify every contact by hand. No stale databases, no recycled data.',
+  },
+  {
+    number: '03',
+    icon: '📥',
+    title: 'Delivered to Your Inbox',
+    body: 'Get a clean CSV ready to import into your outreach tool of choice.',
+  },
+];
+---
+
+<BaseLayout
+  title="StrakLabs — Hand-Verified B2B Leads"
+  description="Hand-verified B2B lead lists in narrow niches. One-time CSV downloads, instant delivery, under 5% bounce guaranteed. From Long Beach, CA."
+>
+  {/* Section A — Hero */}
+  <section class="relative overflow-hidden bg-bg">
+    <div
+      class="pointer-events-none absolute inset-0 bg-glow-soft opacity-80"
+      aria-hidden="true"
+    ></div>
+    <div class="relative max-w-content mx-auto px-6 lg:px-8 pt-20 md:pt-28 pb-16 md:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div class="reveal max-w-prose">
+          <EyebrowText>B2B LEADS THAT DRIVE REVENUE</EyebrowText>
+          <h1 class="mt-4 text-display-sm md:text-display text-ink">
+            <span class="block">Hand-Verified B2B Leads.</span>
+            <GradientText as="span" className="block">Delivered. Close More Deals.</GradientText>
+          </h1>
+          <p class="mt-6 text-body-sm md:text-body text-ink-2 leading-relaxed">
+            StrakLabs delivers accurate, verified, intent-rich B2B leads so your sales team can focus on what matters — closing deals.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <Button href="/pricing#products" variant="primary" size="lg">Get Started →</Button>
+            <Button href="/pricing" variant="secondary" size="lg">View Pricing</Button>
+          </div>
+
+          <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-4">
+            {trustBadges.map((badge) => (
+              <li class="flex items-start gap-3">
+                <span class="text-xl leading-none mt-0.5" aria-hidden="true">{badge.icon}</span>
+                <span class="flex flex-col">
+                  <span class="text-small font-semibold text-ink">{badge.label}</span>
+                  <span class="text-[12px] text-ink-3">{badge.sub}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="reveal lg:pl-4">
+          <DashboardPreview />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Section B — Value Prop Strip */}
+  <Section bg="alt" id="value">
+    <div class="reveal">
+      <SectionHeading
+        title="Leads That Drive Real Results"
+        sub="We don't just sell leads. We deliver opportunities."
+        align="center"
+      />
+    </div>
+    <div class="mt-12 md:mt-16">
+      <FeatureGrid features={valueProps} columns={5} />
+    </div>
+  </Section>
+
+  {/* Section C — Two-Panel Feature */}
+  <Section bg="default" id="solutions-preview">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+      <Card className="reveal flex flex-col">
+        <h3 class="text-h3-sm md:text-h3 text-ink">Fuel Your Sales Engine</h3>
+        <p class="mt-3 text-body-sm text-ink-2 leading-relaxed">
+          Whether you need a one-time list or a steady flow of leads, we have a solution for your business.
+        </p>
+
+        <ul class="mt-8 flex flex-col gap-6">
+          {salesEngineRows.map((row) => (
+            <li class="flex items-start gap-4">
+              <span class="text-2xl leading-none mt-0.5" aria-hidden="true">{row.icon}</span>
+              <div>
+                <h4 class="text-body-sm font-semibold text-ink">{row.title}</h4>
+                <p class="mt-1 text-small text-ink-2 leading-relaxed">{row.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-8 pt-2">
+          <Button href="/solutions" variant="secondary" size="md">Explore Solutions →</Button>
+        </div>
+      </Card>
+
+      <Card highlighted className="reveal flex flex-col">
+        <h3 class="text-h3-sm md:text-h3 text-ink">Our Guarantee</h3>
+
+        <ul class="mt-6 flex flex-col gap-3">
+          {guaranteeItems.map((item) => (
+            <li class="flex items-start gap-3">
+              <span
+                class="mt-0.5 inline-flex h-5 w-5 flex-none items-center justify-center rounded-full bg-blue/15 text-blue-bright text-[12px] font-bold"
+                aria-hidden="true"
+              >
+                ✓
+              </span>
+              <span class="text-body-sm text-ink">{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <blockquote class="mt-8 border-l-2 border-blue pl-4 italic text-body-sm text-ink-2 leading-relaxed">
+          Every list ships with a bounce-rate guarantee. If more than 5% of emails fail to deliver, you get replacements or a refund. No forms, no friction.
+        </blockquote>
+        <p class="mt-3 text-small font-semibold text-ink not-italic">— Jake, Founder</p>
+        <!-- DO NOT add customer testimonials here — solo operation, no fake social proof -->
+      </Card>
+    </div>
+  </Section>
+
+  {/* Section D — How It Works Preview */}
+  <Section bg="alt" id="how">
+    <div class="reveal">
+      <SectionHeading title="From Request to Revenue in 3 Steps" align="center" />
+    </div>
+
+    <ol class="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
+      {steps.map((step) => (
+        <li class="reveal">
+          <Card className="h-full flex flex-col">
+            <div class="flex items-center justify-between">
+              <span class="text-eyebrow uppercase text-blue">Step {step.number}</span>
+              <span class="text-2xl leading-none" aria-hidden="true">{step.icon}</span>
+            </div>
+            <h3 class="mt-4 text-h3-sm md:text-h3 text-ink">{step.title}</h3>
+            <p class="mt-3 text-small text-ink-2 leading-relaxed">{step.body}</p>
+          </Card>
+        </li>
+      ))}
+    </ol>
+
+    <div class="mt-10 md:mt-12 flex justify-center">
+      <Button href="/how-it-works" variant="secondary" size="md">See the full process →</Button>
+    </div>
+  </Section>
+
+  {/* Section E — Final CTA Strip */}
+  <Section bg="default" id="cta" className="relative overflow-hidden">
+    <div
+      class="pointer-events-none absolute inset-0 bg-glow-soft opacity-60"
+      aria-hidden="true"
+    ></div>
+    <div class="relative reveal text-center max-w-3xl mx-auto">
+      <h2 class="text-h2-sm md:text-h2 text-ink">
+        Ready to Build a Bigger Pipeline?
+      </h2>
+      <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+        Get high-quality B2B leads delivered to your inbox.
+      </p>
+      <div class="mt-8 flex justify-center">
+        <Button href="/pricing#products" variant="primary" size="lg">Get Started Today →</Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

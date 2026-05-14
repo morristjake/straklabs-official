@@ -1,0 +1,16 @@
+---
+export interface Props {
+  className?: string;
+  bg?: 'default' | 'alt';
+  id?: string;
+  containerClassName?: string;
+}
+const { className = '', bg = 'default', id, containerClassName = '' } = Astro.props;
+const bgClass = bg === 'alt' ? 'bg-bg-2' : 'bg-bg';
+---
+
+<section id={id} class={`relative ${bgClass} ${className}`}>
+  <div class={`max-w-content mx-auto px-6 lg:px-8 py-16 md:py-24 ${containerClassName}`}>
+    <slot />
+  </div>
+</section>

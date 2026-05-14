@@ -1,0 +1,326 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import EyebrowText from '../components/EyebrowText.astro';
+import GradientText from '../components/GradientText.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import PricingCard from '../components/PricingCard.astro';
+import AccordionFAQ from '../components/AccordionFAQ.astro';
+import { STRIPE_LINKS } from '../lib/site';
+
+const tiers = [
+  {
+    name: 'Sampler',
+    price: '$47',
+    badge: 'Best for first-time buyers',
+    description: 'Test the data quality before committing.',
+    features: [
+      '~30 verified contacts',
+      'Single niche',
+      'Named decision-makers',
+      'Verified emails (under 5% bounce)',
+      'Direct phone numbers where available',
+      'Instant CSV delivery',
+      '7-day money-back guarantee',
+    ],
+    ctaLabel: 'Buy Sampler — $47',
+    ctaHref: STRIPE_LINKS.sampler,
+    featured: false,
+  },
+  {
+    name: 'Standard',
+    price: '$297',
+    badge: 'Best value',
+    description: 'Our hero product. Most buyers start here.',
+    features: [
+      '~150 verified contacts',
+      'Single niche, full geographic coverage',
+      'Named decision-makers + titles',
+      'Verified emails + direct phones',
+      'LinkedIn URLs included',
+      'Pre-formatted for Instantly / Smartlead / Apollo',
+      'Instant CSV delivery',
+      'Bounce-rate guarantee',
+      '7-day money-back guarantee',
+    ],
+    ctaLabel: 'Buy Standard — $297',
+    ctaHref: STRIPE_LINKS.standard,
+    featured: true,
+  },
+  {
+    name: 'Premium',
+    price: '$497',
+    badge: 'Best for agencies',
+    description: 'Maximum coverage, maximum value per contact.',
+    features: [
+      '~500 contacts (tiered for transparency)',
+      'Named decision-makers + general inboxes + LinkedIn-only rows',
+      'Contact tier labels for filtering',
+      'Verified emails + direct phones',
+      'LinkedIn URLs for all rows',
+      'Instant CSV delivery',
+      'Bounce-rate guarantee',
+      '7-day money-back guarantee',
+      'Priority email support',
+    ],
+    ctaLabel: 'Buy Premium — $497',
+    ctaHref: STRIPE_LINKS.premium,
+    featured: false,
+  },
+];
+
+const comparisonRows = [
+  { feature: 'Contact count', sampler: '~30', standard: '~150', premium: '~500 (tiered)' },
+  { feature: 'Geographic coverage', sampler: 'Single metro', standard: 'Full state', premium: 'Full state' },
+  { feature: 'Named decision-makers', sampler: '85%+', standard: '85%+', premium: '70%+ (rest tiered)' },
+  { feature: 'Phone coverage', sampler: 'Where available', standard: 'Direct phones', premium: 'Direct phones' },
+  { feature: 'LinkedIn coverage', sampler: 'When found', standard: 'All contacts', premium: 'All contacts' },
+  { feature: 'Format optimization', sampler: 'Standard CSV', standard: 'Outbound-ready', premium: 'Outbound-ready + tiered' },
+  { feature: 'Delivery speed', sampler: 'Instant', standard: 'Instant', premium: 'Instant' },
+  { feature: 'Support level', sampler: 'Email', standard: 'Email', premium: 'Priority email' },
+  { feature: 'Guarantee', sampler: '7-day', standard: '7-day + bounce', premium: '7-day + bounce' },
+];
+
+const comingSoon = [
+  { icon: '🏥', label: 'Med Spa Owners', niche: 'Med Spa Owners' },
+  { icon: '🛡', label: 'Independent Insurance Agents', niche: 'Independent Insurance Agents' },
+  { icon: '🏗', label: 'Commercial Construction GCs', niche: 'Commercial Construction GCs' },
+  { icon: '🦷', label: 'Independent Dental & Vet Practices', niche: 'Independent Dental & Vet Practices' },
+];
+
+const faqs = [
+  {
+    q: 'How long until I get the list?',
+    a: `Instant. As soon as Stripe confirms your payment, you'll receive a CSV download link by email — typically within 60 seconds.`,
+  },
+  {
+    q: 'What format is the CSV?',
+    a: 'Standard CSV with columns: first_name, last_name, company_name, title, email, phone, city, state, linkedin_url, verification_status, contact_type. Imports directly into Instantly, Smartlead, Apollo, HubSpot, Salesforce, and Google Sheets.',
+  },
+  {
+    q: 'What happens if emails bounce?',
+    a: `We guarantee under 5% hard-bounce rate. If you exceed it on your initial send, just forward us your bounce report and we'll either send replacement contacts or refund the difference. No forms, no hoops.`,
+  },
+  {
+    q: 'Can I get a refund?',
+    a: 'Yes. 7-day money-back guarantee on every list, no questions asked. Just email jake@straklabs.com.',
+  },
+  {
+    q: 'Where does the data come from?',
+    a: 'Public business directories, industry association rosters, company websites, and public records. Cross-referenced from 20+ sources per list. Read our full process at /how-it-works.',
+  },
+  {
+    q: 'Can I resell the list?',
+    a: 'No. Lists are licensed for your own outreach only. Reselling, redistributing, or sharing with third parties violates our terms.',
+  },
+  {
+    q: 'Do you do custom lists?',
+    a: `Yes. Custom builds start at $297 and ship in 5–7 days. Email jake@straklabs.com with your ICP and we'll send a quote.`,
+  },
+  {
+    q: 'Is the data CCPA / CAN-SPAM / GDPR compliant?',
+    a: `Our sourcing is fully compliant. As the sender, you're responsible for compliance in your outreach. We provide business contact data only — no personal consumer info. We don't include EU contacts.`,
+  },
+];
+---
+
+<BaseLayout
+  title="Pricing — StrakLabs"
+  description="Hand-verified B2B lead lists. Sampler $47, Standard $297, Premium $497. One-time payment, instant CSV delivery, 7-day guarantee."
+>
+  {/* Hero */}
+  <section class="relative overflow-hidden bg-bg">
+    <div
+      class="pointer-events-none absolute inset-0 bg-glow-soft opacity-80"
+      aria-hidden="true"
+    ></div>
+    <div class="relative max-w-content mx-auto px-6 lg:px-8 pt-20 md:pt-28 pb-12 md:pb-16">
+      <div class="reveal max-w-3xl mx-auto text-center">
+        <EyebrowText>PRICING</EyebrowText>
+        <h1 class="mt-4 text-display-sm md:text-display text-ink">
+          <span class="block">Simple Pricing.</span>
+          <GradientText as="span" className="block">Real Value.</GradientText>
+        </h1>
+        <p class="mt-6 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          One-time payment. CSV delivered in 60 seconds. No subscription required.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* Pricing Tiers */}
+  <Section bg="default" id="products">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+      {tiers.map((tier) => (
+        <div class="reveal flex">
+          <PricingCard
+            name={tier.name}
+            price={tier.price}
+            badge={tier.badge}
+            description={tier.description}
+            features={tier.features}
+            ctaLabel={tier.ctaLabel}
+            ctaHref={tier.ctaHref}
+            featured={tier.featured}
+          />
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  {/* Comparison Table */}
+  <Section bg="alt" id="compare">
+    <div class="reveal">
+      <SectionHeading title="Full Feature Comparison" />
+    </div>
+
+    <div class="mt-12 md:mt-16 reveal">
+      <div class="overflow-x-auto rounded-card border border-rule bg-bg-2">
+        <table class="w-full min-w-[680px] text-left">
+          <thead>
+            <tr class="border-b border-rule">
+              <th scope="col" class="px-5 md:px-6 py-4 text-small font-semibold text-ink-2">Feature</th>
+              <th scope="col" class="px-5 md:px-6 py-4 text-small font-semibold text-ink">Sampler</th>
+              <th scope="col" class="px-5 md:px-6 py-4 text-small font-semibold text-ink bg-blue/5">
+                <span class="inline-flex items-center gap-2">
+                  Standard
+                  <span class="text-eyebrow uppercase text-blue-bright">Most Popular</span>
+                </span>
+              </th>
+              <th scope="col" class="px-5 md:px-6 py-4 text-small font-semibold text-ink">Premium</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparisonRows.map((row, i) => (
+              <tr class={i % 2 === 1 ? 'bg-rule-2' : ''}>
+                <th scope="row" class="px-5 md:px-6 py-4 text-small text-ink-2 font-medium border-t border-rule">
+                  {row.feature}
+                </th>
+                <td class="px-5 md:px-6 py-4 text-small text-ink border-t border-rule">{row.sampler}</td>
+                <td class="px-5 md:px-6 py-4 text-small text-ink border-t border-rule bg-blue/5">{row.standard}</td>
+                <td class="px-5 md:px-6 py-4 text-small text-ink border-t border-rule">{row.premium}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-small text-ink-3 md:hidden">Scroll horizontally to see all tiers →</p>
+    </div>
+  </Section>
+
+  {/* Available Niches */}
+  <Section bg="default" id="niches">
+    <div class="reveal">
+      <SectionHeading
+        title="Available Niches"
+        sub="One niche live now. More launching soon."
+      />
+    </div>
+
+    <div class="mt-12 md:mt-16 flex flex-col gap-6">
+      {/* Active niche card */}
+      <Card highlighted className="reveal">
+        <div class="flex flex-col md:flex-row md:items-start gap-6">
+          <div class="flex-shrink-0 flex items-start gap-4 md:gap-5">
+            <span class="text-4xl md:text-5xl leading-none" aria-hidden="true">🏢</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-3">
+              <h3 class="text-h3-sm md:text-h3 text-ink">California Commercial Property Managers</h3>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green/15 border border-green/30 text-eyebrow uppercase text-green">
+                <span class="inline-block h-1.5 w-1.5 rounded-full bg-green" aria-hidden="true"></span>
+                Available Now
+              </span>
+            </div>
+            <p class="mt-3 text-body-sm text-ink-2 leading-relaxed">
+              Decision-makers at commercial PM firms across LA, OC, SD, SF, Sacramento, and the Inland Empire. Perfect for solar installers, commercial HVAC, roofing, cleaning services.
+            </p>
+            <div class="mt-5">
+              <Button href="#products" variant="primary" size="md">View tiers →</Button>
+            </div>
+          </div>
+        </div>
+      </Card>
+
+      {/* Coming soon grid */}
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {comingSoon.map((item) => (
+          <Card className="reveal flex flex-col h-full opacity-90">
+            <div class="flex items-start gap-4">
+              <span class="text-3xl leading-none" aria-hidden="true">{item.icon}</span>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h4 class="text-body-sm md:text-body font-semibold text-ink">{item.label}</h4>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-bg-3 border border-rule text-eyebrow uppercase text-ink-3">
+                    Coming Soon
+                  </span>
+                </div>
+                <div class="mt-3">
+                  <a
+                    href={`mailto:jake@straklabs.com?subject=Notify%20me%20-%20${encodeURIComponent(item.niche)}`}
+                    class="text-small font-semibold text-blue-bright hover:text-ink transition-colors duration-150"
+                  >
+                    Notify me when ready →
+                  </a>
+                </div>
+              </div>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  {/* Custom Request CTA Strip */}
+  <Section bg="alt" id="custom">
+    <div class="reveal">
+      <Card className="text-center max-w-3xl mx-auto">
+        <h3 class="text-h3-sm md:text-h3 text-ink">Need a niche we don't have yet?</h3>
+        <p class="mt-3 text-body-sm text-ink-2 leading-relaxed">
+          Custom lists start at $297 and ship in 5–7 days.
+        </p>
+        <div class="mt-6 flex justify-center">
+          <Button
+            href="mailto:jake@straklabs.com?subject=Custom%20list%20request"
+            variant="primary"
+            size="lg"
+          >
+            Request a custom list →
+          </Button>
+        </div>
+      </Card>
+    </div>
+  </Section>
+
+  {/* FAQ */}
+  <Section bg="default" id="faq">
+    <div class="reveal">
+      <SectionHeading title="Frequently Asked Questions" />
+    </div>
+
+    <div class="mt-12 md:mt-16 max-w-3xl mx-auto reveal">
+      <AccordionFAQ items={faqs} />
+    </div>
+  </Section>
+
+  {/* Final CTA */}
+  <Section bg="alt" id="cta" className="relative overflow-hidden">
+    <div
+      class="pointer-events-none absolute inset-0 bg-glow-soft opacity-60"
+      aria-hidden="true"
+    ></div>
+    <div class="relative reveal text-center max-w-3xl mx-auto">
+      <h2 class="text-h2-sm md:text-h2 text-ink">Still Have Questions?</h2>
+      <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+        Email jake@straklabs.com — Jake (the founder) reads every message.
+      </p>
+      <div class="mt-8 flex justify-center">
+        <Button href="mailto:jake@straklabs.com" variant="secondary" size="lg">
+          Email Jake →
+        </Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

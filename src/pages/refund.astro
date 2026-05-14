@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EyebrowText from '../components/EyebrowText.astro';
+import { SITE } from '../lib/site';
+
+const lastUpdated = 'April 28, 2026';
+
+const toc = [
+  { id: 'overview', label: '1. Overview' },
+  { id: 'guarantee', label: '2. 7-Day Money-Back Guarantee' },
+  { id: 'bounce-guarantee', label: '3. Bounce-Rate Guarantee' },
+  { id: 'how-to-request', label: '4. How to Request a Refund' },
+  { id: 'custom-lists', label: '5. Custom Lists' },
+  { id: 'processing', label: '6. Processing Time' },
+  { id: 'exclusions', label: '7. Exclusions' },
+  { id: 'chargebacks', label: '8. Chargebacks' },
+  { id: 'changes', label: '9. Changes to This Policy' },
+  { id: 'contact', label: '10. Contact' },
+];
+---
+
+<BaseLayout
+  title="Refund Policy"
+  description="Refund Policy for StrakLabs — the 7-day money-back guarantee, the bounce-rate guarantee, exclusions, and how to request a refund."
+  noindex={false}
+>
+  <section class="bg-bg">
+    <div class="max-w-prose mx-auto px-6 lg:px-8 pt-20 md:pt-28 pb-20 md:pb-28">
+      <header>
+        <EyebrowText>LEGAL</EyebrowText>
+        <h1 class="mt-4 text-display-sm md:text-display text-ink">Refund Policy</h1>
+        <p class="mt-4 text-small text-ink-3">Last updated: {lastUpdated}</p>
+      </header>
+
+      <nav aria-label="Table of contents" class="mt-10 bg-bg-2 border border-rule rounded-card p-6">
+        <p class="text-small font-semibold text-ink">On this page</p>
+        <ul class="mt-3 space-y-2 text-small text-ink-2">
+          {toc.map((item) => (
+            <li>
+              <a href={`#${item.id}`} class="text-blue-bright hover:text-ink transition-colors">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="mt-12">
+        <h2 id="overview" class="text-h3 md:text-h3 text-ink scroll-mt-24">1. Overview</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          StrakLabs stands behind the quality of every list we sell. If a list does not meet the
+          standards we advertise, we will make it right — either by replacing records or by
+          refunding your purchase. This Refund Policy is part of, and incorporated by reference
+          into, the StrakLabs
+          <a href="/terms" class="text-blue-bright hover:text-ink transition-colors">Terms of Use</a>.
+        </p>
+
+        <h2 id="guarantee" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">2. 7-Day Money-Back Guarantee</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          Every off-the-shelf StrakLabs list (Sampler, Standard, Premium) is covered by a 7-day
+          money-back guarantee. If you are not satisfied with the quality of the list for any
+          reason, email us within seven (7) calendar days of delivery and we will issue a full
+          refund of the purchase price. We do not require an explanation, a follow-up survey, or
+          any return of the data file (we ask only that you delete your copies of the data once
+          the refund is issued, per Section 6 of the
+          <a href="/terms" class="text-blue-bright hover:text-ink transition-colors">Terms of Use</a>).
+        </p>
+
+        <h2 id="bounce-guarantee" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">3. Bounce-Rate Guarantee</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          Every list ships with a hard-bounce-rate guarantee of under five percent (5%) on the
+          email column. If your initial send to a StrakLabs list returns a hard-bounce rate above
+          5%, we will, at your option, either:
+        </p>
+        <ul class="mt-4 list-disc pl-6 text-ink-2 space-y-2">
+          <li>Replace the bounced records with verified equivalent records of equal value at no additional cost, or</li>
+          <li>Refund the pro-rata cost of the bounced records.</li>
+        </ul>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          To qualify for the bounce-rate guarantee, the send that produced the bounces must meet
+          all of the following conditions:
+        </p>
+        <ul class="mt-4 list-disc pl-6 text-ink-2 space-y-2">
+          <li>The send was made from a properly warmed sending domain with SPF, DKIM, and DMARC correctly aligned.</li>
+          <li>The send was conducted within thirty (30) days of list delivery.</li>
+          <li>You provide a CSV export from your email service provider (Instantly, Smartlead, Apollo, Mailgun, SendGrid, etc.) showing each bounced address together with the SMTP-level bounce reason. We use this export to verify that the bounces are hard-bounces (permanent failures) rather than soft-bounces, blocks, or deliverability issues caused by sender reputation.</li>
+          <li>The list was not modified, merged with other datasets, or used in a way that materially affected deliverability.</li>
+        </ul>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          We do not guarantee reply rates, open rates, meeting-booking rates, or any other
+          campaign-performance metric — only the quality of the underlying data.
+        </p>
+
+        <h2 id="how-to-request" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">4. How to Request a Refund</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          To request a refund under either guarantee, email
+          <a href={`mailto:${SITE.email}`} class="text-blue-bright hover:text-ink transition-colors">{SITE.email}</a>
+          from the email address used to place the order. Please include:
+        </p>
+        <ul class="mt-4 list-disc pl-6 text-ink-2 space-y-2">
+          <li>Your Stripe receipt number or order confirmation.</li>
+          <li>The name of the list you purchased.</li>
+          <li>A brief description of the issue. For bounce-rate claims, attach the bounce CSV described in Section 3.</li>
+        </ul>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          Jake personally reads every refund request. You will typically get a response within one
+          business day.
+        </p>
+
+        <h2 id="custom-lists" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">5. Custom Lists</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          Custom-built lists (scoped and quoted directly with the founder) are non-refundable once
+          production has started, because the work performed is bespoke and cannot be resold. We
+          will tell you in writing before we begin work, and the 7-day money-back guarantee in
+          Section 2 does not apply to custom lists.
+        </p>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          The bounce-rate guarantee in Section 3 still applies to custom lists. If verified records
+          in a custom list bounce above the agreed threshold (5% by default, or as specified in
+          your quote), we will replace the bounced records or refund the pro-rata cost at your
+          option, subject to the same conditions.
+        </p>
+
+        <h2 id="processing" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">6. Processing Time</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          Approved refunds are issued to the original payment method via Stripe within three to
+          five (3–5) business days of approval. Depending on your bank or card issuer, the refunded
+          amount may take an additional five to ten (5–10) business days to appear on your
+          statement. Replacement records are typically delivered within five (5) business days.
+        </p>
+
+        <h2 id="exclusions" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">7. Exclusions</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          Refunds are not available in the following cases:
+        </p>
+        <ul class="mt-4 list-disc pl-6 text-ink-2 space-y-2">
+          <li>Money-back-guarantee requests submitted more than seven (7) calendar days after list delivery.</li>
+          <li>Bounce-rate claims that do not meet the conditions in Section 3.</li>
+          <li>Custom lists once production has started, except for the bounce-rate remedy described in Section 5.</li>
+          <li>Dissatisfaction with reply rates, open rates, conversion rates, or other campaign-performance metrics — we guarantee data quality, not campaign outcomes.</li>
+          <li>Issues caused by deliverability problems originating with your sending infrastructure (cold domains, missing or misconfigured SPF/DKIM/DMARC, blocklisted IPs, content filtering, send-volume ramp-up violations).</li>
+          <li>Misuse of the data in violation of the <a href="/terms" class="text-blue-bright hover:text-ink transition-colors">Terms of Use</a> or applicable law (resale, redistribution, training of machine-learning models, consumer marketing, etc.).</li>
+        </ul>
+
+        <h2 id="chargebacks" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">8. Chargebacks</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          Please contact us before opening a payment-card chargeback. The refund process described
+          above is faster and easier than a chargeback, and is available for any reasonable
+          quality complaint within the 7-day window. Fraudulent chargebacks — chargebacks filed
+          after the data has been received and used in violation of the
+          <a href="/terms" class="text-blue-bright hover:text-ink transition-colors">Terms of Use</a> —
+          may be disputed with the card network and reported to the relevant authorities.
+        </p>
+
+        <h2 id="changes" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">9. Changes to This Policy</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          We may update this Refund Policy from time to time. When we do, we will revise the "Last
+          updated" date at the top of this page. Changes apply only to purchases made after the
+          revised effective date — orders already placed continue to be governed by the policy in
+          effect at the time of purchase.
+        </p>
+
+        <h2 id="contact" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">10. Contact</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          Refund question? Email
+          <a href={`mailto:${SITE.email}`} class="text-blue-bright hover:text-ink transition-colors">{SITE.email}</a>
+          {' '}or write to StrakLabs at {SITE.address}.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

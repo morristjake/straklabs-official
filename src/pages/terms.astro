@@ -1,0 +1,253 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EyebrowText from '../components/EyebrowText.astro';
+import { SITE } from '../lib/site';
+
+const lastUpdated = 'April 28, 2026';
+
+const toc = [
+  { id: 'acceptance', label: '1. Acceptance of Terms' },
+  { id: 'eligibility', label: '2. Eligibility' },
+  { id: 'use', label: '3. Use of the Service' },
+  { id: 'purchases', label: '4. Purchases and Payment' },
+  { id: 'delivery', label: '5. Delivery of Lead Lists' },
+  { id: 'license', label: '6. License and Restrictions' },
+  { id: 'compliance', label: '7. Your Compliance Obligations' },
+  { id: 'refund', label: '8. Refunds' },
+  { id: 'intellectual-property', label: '9. Intellectual Property' },
+  { id: 'disclaimers', label: '10. Disclaimers' },
+  { id: 'liability', label: '11. Limitation of Liability' },
+  { id: 'indemnification', label: '12. Indemnification' },
+  { id: 'termination', label: '13. Termination' },
+  { id: 'governing-law', label: '14. Governing Law and Disputes' },
+  { id: 'changes', label: '15. Changes to These Terms' },
+  { id: 'contact', label: '16. Contact' },
+];
+---
+
+<BaseLayout
+  title="Terms of Use"
+  description="Terms of Use for StrakLabs — the rules and conditions governing your access to straklabs.com and the B2B lead-list products offered through it."
+  noindex={false}
+>
+  <section class="bg-bg">
+    <div class="max-w-prose mx-auto px-6 lg:px-8 pt-20 md:pt-28 pb-20 md:pb-28">
+      <header>
+        <EyebrowText>LEGAL</EyebrowText>
+        <h1 class="mt-4 text-display-sm md:text-display text-ink">Terms of Use</h1>
+        <p class="mt-4 text-small text-ink-3">Last updated: {lastUpdated}</p>
+      </header>
+
+      <nav aria-label="Table of contents" class="mt-10 bg-bg-2 border border-rule rounded-card p-6">
+        <p class="text-small font-semibold text-ink">On this page</p>
+        <ul class="mt-3 space-y-2 text-small text-ink-2">
+          {toc.map((item) => (
+            <li>
+              <a href={`#${item.id}`} class="text-blue-bright hover:text-ink transition-colors">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="mt-12">
+        <p class="text-body-sm md:text-body text-ink-2 leading-relaxed">
+          These Terms of Use ("Terms") form a binding agreement between you ("you" or "Customer")
+          and StrakLabs, a sole proprietorship operated by Jake Strakey from Long Beach, California
+          ("StrakLabs," "we," "us," or "our"). They govern your access to and use of the StrakLabs
+          website at <a href="https://straklabs.com" class="text-blue-bright hover:text-ink transition-colors">straklabs.com</a>
+          and any products, content, or services we offer through it (collectively, the "Service").
+        </p>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          By accessing the Service or purchasing a lead list, you agree to be bound by these Terms
+          and by our
+          <a href="/privacy" class="text-blue-bright hover:text-ink transition-colors">Privacy Policy</a>
+          and <a href="/refund" class="text-blue-bright hover:text-ink transition-colors">Refund Policy</a>.
+          If you do not agree, do not use the Service.
+        </p>
+
+        <h2 id="acceptance" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">1. Acceptance of Terms</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          By accessing or using the Service, you confirm that you have read, understood, and agree
+          to these Terms. If you are using the Service on behalf of a company or other legal entity,
+          you represent that you have the authority to bind that entity to these Terms, and "you"
+          refers to that entity.
+        </p>
+
+        <h2 id="eligibility" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">2. Eligibility</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          The Service is offered solely to legal entities and individuals who (a) are at least 18
+          years old, (b) are authorized to enter into binding contracts, and (c) intend to use the
+          lead data for lawful business-to-business outreach. The Service is not offered to consumers
+          for personal, household, or non-commercial use.
+        </p>
+
+        <h2 id="use" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">3. Use of the Service</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          You agree to use the Service only for lawful business purposes and in compliance with all
+          applicable laws and regulations, including without limitation the CAN-SPAM Act, the
+          Telephone Consumer Protection Act (TCPA), the California Consumer Privacy Act (CCPA), and
+          any other communications, marketing, or data-protection laws relevant to your jurisdiction
+          or the jurisdiction of the recipients you contact.
+        </p>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">You may not:</p>
+        <ul class="mt-4 list-disc pl-6 text-ink-2 space-y-2">
+          <li>Use the Service in any way that violates applicable law or regulation.</li>
+          <li>Attempt to gain unauthorized access to any portion of the Service, its servers, or any related infrastructure.</li>
+          <li>Reverse engineer, scrape, or extract data from the Service by automated means.</li>
+          <li>Resell, sublicense, redistribute, or share lead data with any third party.</li>
+          <li>Use lead data for unlawful, harassing, deceptive, or fraudulent purposes.</li>
+          <li>Use lead data to send unsolicited consumer marketing (the data is for business-to-business outreach only).</li>
+          <li>Train any machine-learning model on lead data without our prior written consent.</li>
+        </ul>
+
+        <h2 id="purchases" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">4. Purchases and Payment</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          All purchases are processed through Stripe. By placing an order you authorize us, through
+          Stripe, to charge the payment method you provide for the listed product price plus any
+          applicable taxes. Prices are displayed in U.S. dollars and may change without notice. Once
+          a purchase is confirmed, you will receive an email receipt and a link to download your
+          lead list.
+        </p>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          You are responsible for providing accurate billing and contact information. We are not
+          liable for failed delivery resulting from incorrect information you provide.
+        </p>
+
+        <h2 id="delivery" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">5. Delivery of Lead Lists</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          Standard catalog lists are delivered automatically by email within sixty (60) seconds of
+          successful payment, in standard CSV format. Custom lists are scoped and quoted separately
+          and typically ship within five to seven business days from the date of order confirmation,
+          unless otherwise agreed in writing.
+        </p>
+
+        <h2 id="license" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">6. License and Restrictions</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          Upon successful payment, StrakLabs grants you a non-exclusive, non-transferable,
+          non-sublicensable, revocable license to use the purchased lead list solely for your own
+          internal business outreach. You may not, and may not permit any third party to:
+        </p>
+        <ul class="mt-4 list-disc pl-6 text-ink-2 space-y-2">
+          <li>Resell, sublicense, rent, lease, or otherwise transfer the lead data;</li>
+          <li>Combine the lead data with other datasets and resell or distribute the combined dataset;</li>
+          <li>Publicly publish, post, or display the lead data;</li>
+          <li>Use the lead data to build a competing product or database;</li>
+          <li>Remove or alter any proprietary notices included with the data.</li>
+        </ul>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          The license terminates automatically if you breach these Terms. Upon termination you must
+          delete all copies of the lead data in your possession.
+        </p>
+
+        <h2 id="compliance" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">7. Your Compliance Obligations</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          You are the sender of any communications you initiate using lead data, and you are solely
+          responsible for the legality of those communications. You agree to:
+        </p>
+        <ul class="mt-4 list-disc pl-6 text-ink-2 space-y-2">
+          <li>Comply with all applicable anti-spam, telemarketing, and privacy laws in every jurisdiction relevant to your outreach.</li>
+          <li>Include accurate sender identification, a valid physical postal address, and a working unsubscribe mechanism in every commercial email you send, as required by CAN-SPAM.</li>
+          <li>Honor opt-out and do-not-contact requests promptly.</li>
+          <li>Maintain your own suppression list and remove anyone who unsubscribes or opts out.</li>
+          <li>Not contact phone numbers listed on the U.S. National Do Not Call Registry except to the extent permitted by law.</li>
+          <li>Not use the data for consumer marketing, political fundraising, or any purpose other than business-to-business outreach.</li>
+        </ul>
+
+        <h2 id="refund" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">8. Refunds</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          Refunds are governed by our standalone
+          <a href="/refund" class="text-blue-bright hover:text-ink transition-colors">Refund Policy</a>,
+          which is incorporated into these Terms by reference. The Refund Policy describes the 7-day
+          money-back guarantee, the bounce-rate guarantee, the conditions and exclusions, and the
+          process for submitting a refund request.
+        </p>
+
+        <h2 id="intellectual-property" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">9. Intellectual Property</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          The Service, including the website design, code, copy, graphics, and the compilation and
+          curation of lead data, is owned by StrakLabs and is protected by copyright, trademark, and
+          other intellectual-property laws. The "StrakLabs" name and logo are trademarks of
+          StrakLabs. You may not use them without our prior written consent. Nothing in these Terms
+          grants you any right to use them other than the limited license described in Section 6.
+        </p>
+
+        <h2 id="disclaimers" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">10. Disclaimers</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          The Service and all lead data are provided on an "AS IS" and "AS AVAILABLE" basis. To the
+          fullest extent permitted by law, StrakLabs disclaims all warranties of any kind, whether
+          express, implied, statutory, or otherwise, including without limitation any warranties of
+          merchantability, fitness for a particular purpose, title, non-infringement, and any
+          warranties arising out of course of dealing or usage of trade.
+        </p>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          We do not warrant that the Service will be uninterrupted or error-free, that defects will
+          be corrected, or that the lead data is complete, current, or free of inaccuracies beyond
+          the standards expressly set out on the product page and in our Refund Policy.
+        </p>
+
+        <h2 id="liability" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">11. Limitation of Liability</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          To the maximum extent permitted by law, StrakLabs and its founder shall not be liable for
+          any indirect, incidental, special, consequential, exemplary, or punitive damages, or any
+          loss of profits, revenue, data, goodwill, or business opportunity, arising out of or
+          related to the Service or these Terms, whether in contract, tort (including negligence),
+          or any other legal theory, and whether or not we have been advised of the possibility of
+          such damages.
+        </p>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          Our total aggregate liability for any claim arising out of or related to the Service or
+          these Terms shall not exceed the greater of (a) the amount you paid to StrakLabs in the
+          three (3) months preceding the event giving rise to the claim, or (b) one hundred U.S.
+          dollars ($100).
+        </p>
+
+        <h2 id="indemnification" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">12. Indemnification</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          You agree to indemnify, defend, and hold harmless StrakLabs and its founder from and
+          against any claims, damages, losses, liabilities, costs, and expenses (including
+          reasonable attorneys' fees) arising out of or related to (a) your use of the Service,
+          (b) the outreach campaigns or other activities you conduct using the lead data, (c) your
+          violation of these Terms or any applicable law, or (d) your violation of any third-party
+          right, including any right of privacy, publicity, or intellectual property.
+        </p>
+
+        <h2 id="termination" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">13. Termination</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          We may suspend or terminate your access to the Service at any time, with or without cause
+          and with or without notice. Sections 6 (License and Restrictions), 9 (Intellectual
+          Property), 10 (Disclaimers), 11 (Limitation of Liability), 12 (Indemnification), and 14
+          (Governing Law) survive termination.
+        </p>
+
+        <h2 id="governing-law" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">14. Governing Law and Disputes</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          These Terms are governed by the laws of the State of California, United States, without
+          regard to its conflict-of-law principles. The parties consent to the exclusive jurisdiction
+          and venue of the state and federal courts located in Los Angeles County, California, for
+          any action arising out of or related to these Terms or the Service.
+        </p>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          The parties shall first attempt in good faith to resolve any dispute by informal
+          negotiation, beginning with written notice from one party to the other.
+        </p>
+
+        <h2 id="changes" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">15. Changes to These Terms</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          StrakLabs may update these Terms from time to time. When we do, we will revise the "Last
+          updated" date at the top of this page. Material changes will be announced by a prominent
+          notice on the Service or by email to recent customers. Your continued use of the Service
+          after changes take effect constitutes acceptance of the revised Terms.
+        </p>
+
+        <h2 id="contact" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">16. Contact</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          Questions about these Terms? Email
+          <a href={`mailto:${SITE.email}`} class="text-blue-bright hover:text-ink transition-colors">{SITE.email}</a>
+          {' '}or write to StrakLabs at {SITE.address}.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

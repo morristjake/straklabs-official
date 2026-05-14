@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://straklabs.com/sitemap.xml

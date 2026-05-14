@@ -1,0 +1,61 @@
+---
+export interface Row {
+  company: string;
+  city: string;
+  contact: string;
+  title: string;
+  emailStatus: string;
+  linkedin: string;
+}
+
+export interface Props {
+  rows: Row[];
+  caption?: string;
+}
+
+const { rows, caption } = Astro.props;
+---
+
+<div class="bg-bg-2 border border-rule rounded-card overflow-hidden">
+  <div class="flex items-center justify-between px-5 py-3 border-b border-rule">
+    <div class="flex items-center gap-2 text-small text-ink-2">
+      <svg aria-hidden="true" class="text-blue-bright" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+      <span class="font-semibold text-ink">sample-list.csv</span>
+    </div>
+    <span class="text-[11px] text-ink-3 uppercase tracking-wide">Preview</span>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-small">
+      <thead class="bg-bg-3 border-b border-rule">
+        <tr class="text-left">
+          <th class="px-4 py-2 font-semibold text-ink-2 text-[11px] uppercase tracking-wide">Company</th>
+          <th class="px-4 py-2 font-semibold text-ink-2 text-[11px] uppercase tracking-wide">City</th>
+          <th class="px-4 py-2 font-semibold text-ink-2 text-[11px] uppercase tracking-wide">Contact</th>
+          <th class="px-4 py-2 font-semibold text-ink-2 text-[11px] uppercase tracking-wide">Title</th>
+          <th class="px-4 py-2 font-semibold text-ink-2 text-[11px] uppercase tracking-wide">Email</th>
+          <th class="px-4 py-2 font-semibold text-ink-2 text-[11px] uppercase tracking-wide">LinkedIn</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row, i) => (
+          <tr class={i % 2 === 0 ? 'bg-bg-2' : 'bg-bg-3/40'}>
+            <td class="px-4 py-3 text-ink">{row.company}</td>
+            <td class="px-4 py-3 text-ink-2">{row.city}</td>
+            <td class="px-4 py-3 text-ink-3 italic">{row.contact}</td>
+            <td class="px-4 py-3 text-ink-2">{row.title}</td>
+            <td class="px-4 py-3">
+              <span class="inline-flex items-center gap-1 text-green text-[12px] font-semibold">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Verified
+              </span>
+            </td>
+            <td class="px-4 py-3 text-blue-bright">{row.linkedin}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {caption && (
+    <p class="px-5 py-3 text-small text-ink-3 border-t border-rule italic">{caption}</p>
+  )}
+</div>

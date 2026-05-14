@@ -1,0 +1,17 @@
+---
+export interface Props {
+  className?: string;
+  highlighted?: boolean;
+  as?: string;
+}
+
+const { className = '', highlighted = false, as = 'div' } = Astro.props;
+const Tag = as as any;
+const borderClass = highlighted
+  ? 'border border-blue/60 shadow-[0_0_0_1px_rgba(99,102,241,0.4),0_24px_60px_-20px_rgba(99,102,241,0.45)]'
+  : 'border border-rule';
+---
+
+<Tag class={`bg-bg-2 ${borderClass} rounded-card p-6 md:p-8 ${className}`}>
+  <slot />
+</Tag>

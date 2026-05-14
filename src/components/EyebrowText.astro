@@ -1,0 +1,10 @@
+---
+export interface Props {
+  className?: string;
+}
+const { className = '' } = Astro.props;
+---
+
+<span class={`inline-block text-eyebrow uppercase text-blue ${className}`}>
+  <slot />
+</span>

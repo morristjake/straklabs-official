@@ -1,0 +1,53 @@
+---
+export interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  type?: 'button' | 'submit' | 'reset';
+  className?: string;
+  ariaLabel?: string;
+  target?: string;
+  rel?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  type = 'button',
+  className = '',
+  ariaLabel,
+  target,
+  rel,
+} = Astro.props;
+
+const sizeMap = {
+  sm: 'h-8 px-3 text-small',
+  md: 'h-10 px-4 text-small',
+  lg: 'h-12 px-6 text-body-sm',
+};
+
+const variantMap = {
+  primary:
+    'bg-gradient-primary text-white font-semibold shadow-btn hover:shadow-btn-hover transition-shadow duration-150',
+  secondary:
+    'border border-rule text-ink bg-transparent hover:bg-bg-2 transition-colors duration-150',
+  ghost:
+    'text-ink-2 hover:text-ink transition-colors duration-150',
+};
+
+const classes = `inline-flex items-center justify-center gap-1.5 rounded-btn font-semibold whitespace-nowrap ${sizeMap[size]} ${variantMap[variant]} ${className}`;
+
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+  class={classes}
+  href={href}
+  type={!href ? type : undefined}
+  aria-label={ariaLabel}
+  target={target}
+  rel={rel}
+>
+  <slot />
+</Tag>

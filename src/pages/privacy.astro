@@ -1,0 +1,337 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EyebrowText from '../components/EyebrowText.astro';
+import { SITE } from '../lib/site';
+
+const lastUpdated = 'April 28, 2026';
+
+const toc = [
+  { id: 'introduction', label: '1. Introduction' },
+  { id: 'scope', label: '2. Scope of This Policy' },
+  { id: 'information-collected', label: '3. Information We Collect' },
+  { id: 'sources', label: '4. Sources of Lead Data' },
+  { id: 'use-of-information', label: '5. How We Use Information' },
+  { id: 'legal-basis', label: '6. Legal Basis for Processing' },
+  { id: 'cookies', label: '7. Cookies and Tracking' },
+  { id: 'third-parties', label: '8. Third-Party Services' },
+  { id: 'sharing', label: '9. When We Share Personal Information' },
+  { id: 'ccpa', label: '10. Your California Privacy Rights' },
+  { id: 'gdpr', label: '11. Your EU/UK Privacy Rights' },
+  { id: 'retention', label: '12. Data Retention' },
+  { id: 'security', label: '13. Data Security' },
+  { id: 'children', label: "14. Children's Privacy" },
+  { id: 'do-not-track', label: '15. Do Not Track' },
+  { id: 'changes', label: '16. Changes to This Policy' },
+  { id: 'contact', label: '17. Contact' },
+];
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="Privacy Policy for StrakLabs — how we collect, use, store, and share personal information when you visit straklabs.com or purchase a B2B lead list."
+  noindex={false}
+>
+  <section class="bg-bg">
+    <div class="max-w-prose mx-auto px-6 lg:px-8 pt-20 md:pt-28 pb-20 md:pb-28">
+      <header>
+        <EyebrowText>LEGAL</EyebrowText>
+        <h1 class="mt-4 text-display-sm md:text-display text-ink">Privacy Policy</h1>
+        <p class="mt-4 text-small text-ink-3">Last updated: {lastUpdated}</p>
+      </header>
+
+      <nav aria-label="Table of contents" class="mt-10 bg-bg-2 border border-rule rounded-card p-6">
+        <p class="text-small font-semibold text-ink">On this page</p>
+        <ul class="mt-3 space-y-2 text-small text-ink-2">
+          {toc.map((item) => (
+            <li>
+              <a href={`#${item.id}`} class="text-blue-bright hover:text-ink transition-colors">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="mt-12">
+        <h2 id="introduction" class="text-h3 md:text-h3 text-ink scroll-mt-24">1. Introduction</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          StrakLabs ("we," "us," or "our") is a sole proprietorship operated by Jake Strakey from
+          Long Beach, California. This Privacy Policy explains how we collect, use, disclose, and
+          protect personal information in connection with the StrakLabs website at
+          <a href="https://straklabs.com" class="text-blue-bright hover:text-ink transition-colors">straklabs.com</a>
+          and the B2B lead-list products offered through it (the "Service"). By using the Service
+          you agree to the practices described here.
+        </p>
+
+        <h2 id="scope" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">2. Scope of This Policy</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          This policy covers two distinct categories of personal information:
+        </p>
+        <ul class="mt-4 list-disc pl-6 text-ink-2 space-y-2">
+          <li>
+            <span class="text-ink font-semibold">Customer data</span> — information about people who
+            visit straklabs.com, purchase a list, or contact us.
+          </li>
+          <li>
+            <span class="text-ink font-semibold">Lead data</span> — business-contact information
+            about employees of third-party businesses that we compile into lead lists and sell to
+            our customers.
+          </li>
+        </ul>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          Where this policy refers to "personal information," it means both categories unless we say
+          otherwise. We treat lead data as personal information even where the law may not require
+          it, because it concerns identifiable individuals.
+        </p>
+
+        <h2 id="information-collected" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">3. Information We Collect</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          <span class="text-ink font-semibold">Customer data we collect directly from you:</span>
+        </p>
+        <ul class="mt-4 list-disc pl-6 text-ink-2 space-y-2">
+          <li>Name and email address, when you place an order or contact us.</li>
+          <li>Billing details (including credit-card information), which are submitted to and processed by Stripe; we do not store full card numbers on our servers.</li>
+          <li>Any other information you choose to include in messages you send to us.</li>
+        </ul>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          <span class="text-ink font-semibold">Customer data collected automatically:</span>
+        </p>
+        <ul class="mt-4 list-disc pl-6 text-ink-2 space-y-2">
+          <li>Standard server-log information from our hosting provider, including IP address, browser type, referring URL, pages visited, and approximate geographic location derived from the IP address.</li>
+          <li>Analytics events collected by Google Analytics, including pages viewed, session duration, device and browser characteristics, referring source, and approximate geographic location.</li>
+          <li>Conversion and engagement events collected by the Meta (Facebook) Pixel, including page visits, button clicks, and purchase events, together with a Meta-issued identifier that may be matched against your Facebook or Instagram account if you have one.</li>
+          <li>Cookies and similar technologies used by these services — see Section 7.</li>
+        </ul>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          <span class="text-ink font-semibold">Lead data we collect from public sources:</span>
+          first and last name, job title, employer name, business email address, business phone
+          number (where publicly listed), city, state, and public LinkedIn URL.
+        </p>
+
+        <h2 id="sources" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">4. Sources of Lead Data</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          We compile lead data from publicly available sources only. These include:
+        </p>
+        <ul class="mt-4 list-disc pl-6 text-ink-2 space-y-2">
+          <li>Verified public business directories such as Google Maps, Yelp, and similar listings.</li>
+          <li>Industry association rosters and trade-organization directories (for example BOMA, IREM, CCIM).</li>
+          <li>State and local licensing boards and other public regulatory records.</li>
+          <li>Public-facing pages on company websites (team pages, about pages, contact pages).</li>
+        </ul>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          We do not scrape LinkedIn at scale. We do not purchase recycled databases. We do not
+          enrich our data from breached datasets, dark-web sources, or consumer data brokers. We
+          collect business-contact information only — not consumer, financial, health, or
+          government-issued identifiers.
+        </p>
+
+        <h2 id="use-of-information" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">5. How We Use Information</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">We use customer data to:</p>
+        <ul class="mt-4 list-disc pl-6 text-ink-2 space-y-2">
+          <li>Process orders and deliver purchased lead lists.</li>
+          <li>Send transactional emails (receipts, delivery confirmations, refund notifications).</li>
+          <li>Provide customer support and respond to your inquiries.</li>
+          <li>Honor guarantee claims and process refunds.</li>
+          <li>Detect and prevent fraud, abuse, and security incidents.</li>
+          <li>Comply with legal obligations and enforce our agreements.</li>
+        </ul>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">We use lead data to:</p>
+        <ul class="mt-4 list-disc pl-6 text-ink-2 space-y-2">
+          <li>Compile, verify, and update the lead lists we sell to customers.</li>
+          <li>Respond to opt-out and removal requests from individuals included in lead data.</li>
+        </ul>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          We do not use any personal information to train machine-learning or AI models.
+        </p>
+
+        <h2 id="legal-basis" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">6. Legal Basis for Processing</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          Where the GDPR or comparable law applies, our legal bases for processing personal
+          information are:
+        </p>
+        <ul class="mt-4 list-disc pl-6 text-ink-2 space-y-2">
+          <li><span class="text-ink font-semibold">Contract performance</span> — for purchase, delivery, and customer support.</li>
+          <li><span class="text-ink font-semibold">Legitimate interests</span> — for fraud prevention, security, and the compilation of business-contact lead data from public sources for B2B outreach purposes.</li>
+          <li><span class="text-ink font-semibold">Legal obligation</span> — for tax, accounting, and compliance with subpoenas or court orders.</li>
+          <li><span class="text-ink font-semibold">Consent</span> — only where required and clearly requested.</li>
+        </ul>
+
+        <h2 id="cookies" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">7. Cookies and Tracking</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          straklabs.com uses cookies and similar technologies in three categories:
+        </p>
+        <ul class="mt-4 list-disc pl-6 text-ink-2 space-y-2">
+          <li>
+            <span class="text-ink font-semibold">Strictly necessary cookies</span> — required to
+            operate the site and process your order (for example session and security cookies set
+            by our payment processor). These cannot be disabled.
+          </li>
+          <li>
+            <span class="text-ink font-semibold">Analytics cookies</span> — set by Google Analytics
+            (GA4) to measure traffic, understand which pages are useful, and improve the Service.
+            Google Analytics assigns a pseudonymous identifier to your browser and may set cookies
+            beginning with <code>_ga</code>. We have configured Google Analytics with IP-address
+            anonymization where supported.
+          </li>
+          <li>
+            <span class="text-ink font-semibold">Advertising and conversion cookies</span> — set by
+            the Meta (Facebook) Pixel to measure which campaigns drive purchases and to allow Meta
+            to show targeted advertisements to you (and to people Meta considers similar to you)
+            on Facebook, Instagram, and the broader Meta Audience Network. The Pixel may set
+            cookies beginning with <code>_fbp</code> and <code>_fbc</code>.
+          </li>
+        </ul>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          You can opt out of these trackers in several ways:
+        </p>
+        <ul class="mt-4 list-disc pl-6 text-ink-2 space-y-2">
+          <li>Use your browser's cookie controls to block or delete cookies.</li>
+          <li>Install the <a href="https://tools.google.com/dlpage/gaoptout" class="text-blue-bright hover:text-ink transition-colors" rel="noopener noreferrer" target="_blank">Google Analytics Opt-Out Browser Add-on</a>.</li>
+          <li>Adjust your Facebook ad preferences in your Meta account settings.</li>
+          <li>Send a Global Privacy Control (GPC) signal — supported browsers transmit GPC automatically; we treat GPC as a valid opt-out of the "sale" or "sharing" of personal information under the CCPA / CPRA.</li>
+          <li>Email us at <a href={`mailto:${SITE.email}`} class="text-blue-bright hover:text-ink transition-colors">{SITE.email}</a> to request that we exclude your interactions from analytics and advertising trackers.</li>
+        </ul>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          Disabling strictly necessary cookies may break parts of the Service. Disabling analytics
+          or advertising cookies will not affect your ability to browse the site or purchase a
+          list.
+        </p>
+
+        <h2 id="third-parties" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">8. Third-Party Services</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          We share limited personal information with the following service providers, each of which
+          operates under its own privacy policy and uses the information only to provide the
+          contracted service to us:
+        </p>
+        <ul class="mt-4 list-disc pl-6 text-ink-2 space-y-2">
+          <li><span class="text-ink font-semibold">Stripe</span> — payment processing and fraud prevention.</li>
+          <li><span class="text-ink font-semibold">Cloudflare</span> — website hosting, CDN, and DDoS protection.</li>
+          <li><span class="text-ink font-semibold">Google Analytics (Google LLC)</span> — traffic measurement and usage analytics. Data is processed in the United States. See <a href="https://policies.google.com/privacy" class="text-blue-bright hover:text-ink transition-colors" rel="noopener noreferrer" target="_blank">Google's Privacy Policy</a>.</li>
+          <li><span class="text-ink font-semibold">Meta Platforms, Inc. (Facebook Pixel)</span> — conversion measurement and advertising. Meta receives pixel events together with cookies it has set in your browser, which it may use to associate your activity on straklabs.com with a Facebook or Instagram account. Data is processed in the United States. See <a href="https://www.facebook.com/privacy/policy" class="text-blue-bright hover:text-ink transition-colors" rel="noopener noreferrer" target="_blank">Meta's Privacy Policy</a>.</li>
+          <li><span class="text-ink font-semibold">Email delivery providers</span> — order receipts, delivery emails, and support correspondence.</li>
+          <li><span class="text-ink font-semibold">Email-verification providers</span> — SMTP verification of business email addresses included in lead data.</li>
+        </ul>
+
+        <h2 id="sharing" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">9. When We Share Personal Information</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          We do not sell customer personal information for money. However, the California Privacy
+          Rights Act (CPRA) defines "sharing" broadly to include disclosing personal information
+          to a third party for cross-context behavioral advertising — even when no money changes
+          hands. Our use of the Meta (Facebook) Pixel constitutes "sharing" under that definition.
+          See Section 10 for your right to opt out.
+        </p>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          We share personal information only as described in this policy and in the following
+          situations:
+        </p>
+        <ul class="mt-4 list-disc pl-6 text-ink-2 space-y-2">
+          <li>With the service providers listed in Section 8, strictly for the services they provide to us.</li>
+          <li>With Google and Meta for analytics and advertising as described in Sections 7 and 8.</li>
+          <li>With our customers — but only in the form of lead data we have compiled from public sources, licensed under our <a href="/terms" class="text-blue-bright hover:text-ink transition-colors">Terms of Use</a>.</li>
+          <li>When required by law, subpoena, court order, or other legal process.</li>
+          <li>To protect the rights, property, or safety of StrakLabs, our customers, or others.</li>
+          <li>In connection with a merger, acquisition, or sale of all or substantially all of our assets — in which case we will notify affected individuals before personal information is transferred.</li>
+        </ul>
+
+        <h2 id="ccpa" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">10. Your California Privacy Rights</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          If you are a California resident, the California Consumer Privacy Act (CCPA), as amended
+          by the CPRA, gives you the right to:
+        </p>
+        <ul class="mt-4 list-disc pl-6 text-ink-2 space-y-2">
+          <li>Know the categories of personal information we have collected about you, the sources, the business purposes for collection, and the categories of third parties with whom we share it.</li>
+          <li>Request a copy of the specific pieces of personal information we hold about you.</li>
+          <li>Request deletion of personal information we hold about you, subject to legal exceptions.</li>
+          <li>Request correction of inaccurate personal information.</li>
+          <li>Opt out of the "sale" or "sharing" of personal information. We do not sell customer personal information for money, but our use of the Meta (Facebook) Pixel constitutes "sharing" for cross-context behavioral advertising under the CPRA. You can opt out by (a) sending a Global Privacy Control (GPC) signal — supported browsers transmit GPC automatically and we honor it; (b) blocking analytics and advertising cookies as described in Section 7; or (c) emailing us at <a href={`mailto:${SITE.email}`} class="text-blue-bright hover:text-ink transition-colors">{SITE.email}</a>. If you are listed in our lead data and would like us to remove you from current and future lists, email us using the same address.</li>
+          <li>Limit the use of sensitive personal information. We do not collect sensitive personal information as defined by the CPRA.</li>
+          <li>Be free from discrimination for exercising any of these rights.</li>
+        </ul>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          To exercise any CCPA right, email
+          <a href={`mailto:${SITE.email}`} class="text-blue-bright hover:text-ink transition-colors">{SITE.email}</a>
+          from the address associated with the request, or write to us at {SITE.address}. We will
+          verify your request and respond within forty-five (45) days. You may also designate an
+          authorized agent to act on your behalf.
+        </p>
+
+        <h2 id="gdpr" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">11. Your EU/UK Privacy Rights</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          StrakLabs does not intentionally market to, target, or solicit customers in the European
+          Economic Area, the United Kingdom, or Switzerland, and our lead lists are US-focused. If
+          you nonetheless access the Service from one of those regions, or if the GDPR or UK GDPR
+          applies to processing we perform, you may have the right to:
+        </p>
+        <ul class="mt-4 list-disc pl-6 text-ink-2 space-y-2">
+          <li>Access the personal information we hold about you.</li>
+          <li>Request correction or erasure of that information.</li>
+          <li>Restrict or object to certain processing, including processing based on legitimate interests.</li>
+          <li>Request portability of the personal information you provided to us.</li>
+          <li>Withdraw any consent you previously gave.</li>
+          <li>Lodge a complaint with your local data-protection authority.</li>
+        </ul>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          To exercise any of these rights, email
+          <a href={`mailto:${SITE.email}`} class="text-blue-bright hover:text-ink transition-colors">{SITE.email}</a>.
+        </p>
+
+        <h2 id="retention" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">12. Data Retention</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          We retain customer data for as long as needed to provide the Service, satisfy legal,
+          accounting, or reporting requirements, resolve disputes, and enforce our agreements.
+          Order records and transactional emails are typically retained for at least seven (7)
+          years to satisfy tax and accounting obligations. When no longer needed, personal
+          information is securely deleted or anonymized.
+        </p>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          Lead data is reviewed and re-verified on an ongoing basis. Individuals who opt out of
+          our lead data are added to a permanent suppression list so they are excluded from any
+          future list we produce.
+        </p>
+
+        <h2 id="security" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">13. Data Security</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          We use reasonable administrative, technical, and physical safeguards to protect personal
+          information, including encryption in transit via HTTPS, access controls on internal
+          systems, and limited storage of payment data (which is handled by Stripe). No method of
+          transmission or storage is one hundred percent secure, and we cannot guarantee absolute
+          security.
+        </p>
+
+        <h2 id="children" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">14. Children's Privacy</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          The Service is intended for use by businesses and adults. We do not knowingly collect
+          personal information from anyone under the age of sixteen (16). If you believe a child
+          has provided us personal information, email us and we will delete it promptly.
+        </p>
+
+        <h2 id="do-not-track" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">15. Do Not Track and Global Privacy Control</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          Some browsers send a "Do Not Track" (DNT) signal. Because there is no industry-standard
+          response to DNT, we do not change our behavior based on DNT alone.
+        </p>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          We do honor Global Privacy Control (GPC) signals. When your browser transmits GPC, we
+          treat it as a valid opt-out of the "sale" and "sharing" of personal information under
+          the CCPA / CPRA. In practice this means we will suppress the Meta (Facebook) Pixel and
+          advertising cookies for that visit and on subsequent visits from the same browser, and
+          we will not include your interactions in advertising audiences built from pixel data.
+        </p>
+
+        <h2 id="changes" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">16. Changes to This Policy</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          We may update this Privacy Policy from time to time. When we do, we will revise the
+          "Last updated" date at the top of this page. Material changes will be communicated by a
+          prominent notice on the Service or by email to recent customers.
+        </p>
+
+        <h2 id="contact" class="mt-12 text-h3 md:text-h3 text-ink scroll-mt-24">17. Contact</h2>
+        <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          Questions about this Privacy Policy, or want to exercise a privacy right? Email
+          <a href={`mailto:${SITE.email}`} class="text-blue-bright hover:text-ink transition-colors">{SITE.email}</a>
+          {' '}or write to StrakLabs at {SITE.address}.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

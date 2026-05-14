@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import EyebrowText from '../components/EyebrowText.astro';
+import GradientText from '../components/GradientText.astro';
+import Button from '../components/Button.astro';
+import { SITE } from '../lib/site';
+
+interface UseCase {
+  icon: string;
+  title: string;
+  body: string;
+  bestFor: string;
+  ctaLabel: string;
+  ctaHref: string;
+  tags: string[];
+}
+
+const useCases: UseCase[] = [
+  {
+    icon: '📧',
+    title: 'Cold Email Agencies',
+    body: "Your clients want pipeline. You need fresh, verified data that won't tank deliverability. StrakLabs ships lists tuned for outbound — split names, verified emails, low bounce rates, formatted for Instantly and Smartlead out of the box.",
+    bestFor: 'Lead-gen agencies, SDR-as-a-service teams',
+    ctaLabel: 'See pricing →',
+    ctaHref: '/pricing',
+    tags: ['Instantly-ready', 'Verified emails', '<5% bounce'],
+  },
+  {
+    icon: '🏢',
+    title: 'In-House B2B Sales Teams',
+    body: 'Skip the $1,000/month enterprise data tools. Buy lists for your specific ICP and territories. Pay once, own the data, no seats, no contracts.',
+    bestFor: 'Founders running their own outreach, small sales teams',
+    ctaLabel: 'See pricing →',
+    ctaHref: '/pricing',
+    tags: ['Own the data', 'No seats', 'One-time'],
+  },
+  {
+    icon: '🔎',
+    title: 'Recruiters & Headhunters',
+    body: 'Niche-specific decision-maker lists for specialty roles. Useful for outreach, sourcing, and BD.',
+    bestFor: 'Boutique recruiters, executive search, technical sourcing',
+    ctaLabel: 'See pricing →',
+    ctaHref: '/pricing',
+    tags: ['Decision-makers', 'Specialty roles', 'Sourcing-ready'],
+  },
+  {
+    icon: '🔧',
+    title: 'Service Contractors',
+    body: 'Solar installers, commercial HVAC, roofers, cleaning services — you need to reach property managers and facility directors. Our lists are built for exactly that.',
+    bestFor: 'Commercial services companies pursuing larger contracts',
+    ctaLabel: 'See pricing →',
+    ctaHref: '/pricing',
+    tags: ['Property mgmt', 'Facility directors', 'Commercial'],
+  },
+  {
+    icon: '🛠',
+    title: 'Custom Builds',
+    body: "Need a niche we don't list yet? Tell us your ICP — industry, geography, titles, company size — and we'll build it. Custom lists start at $297 and ship in 5–7 days.",
+    bestFor: "Anyone whose niche isn't in the standard catalog",
+    ctaLabel: 'Request custom →',
+    ctaHref: `mailto:${SITE.email}`,
+    tags: ['From $297', '5–7 day turnaround', 'Your ICP'],
+  },
+];
+---
+
+<BaseLayout
+  title="Solutions — StrakLabs"
+  description="B2B lead list solutions for cold email agencies, in-house sales teams, recruiters, service contractors, and custom builds."
+>
+  {/* Hero */}
+  <section class="relative overflow-hidden bg-bg">
+    <div
+      class="pointer-events-none absolute inset-0 bg-glow-soft opacity-80"
+      aria-hidden="true"
+    ></div>
+    <div class="relative max-w-content mx-auto px-6 lg:px-8 pt-20 md:pt-28 pb-16 md:pb-20">
+      <div class="reveal max-w-3xl mx-auto text-center">
+        <EyebrowText>SOLUTIONS BY USE CASE</EyebrowText>
+        <h1 class="mt-4 text-display-sm md:text-display text-ink">
+          <span class="block">Built for the Way</span>
+          <GradientText as="span" className="block">You Sell</GradientText>
+        </h1>
+        <p class="mt-6 text-body-sm md:text-body text-ink-2 leading-relaxed">
+          Whatever your go-to-market motion looks like, the right list makes it faster.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* Use case sections — alternating L/R */}
+  <Section bg="alt" id="use-cases" containerClassName="!py-12 md:!py-16">
+    <div class="flex flex-col gap-16 md:gap-24">
+      {useCases.map((uc, i) => {
+        const reverse = i % 2 === 1;
+        return (
+          <article class="reveal grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+            {/* Illustration block */}
+            <div class={`order-1 ${reverse ? 'lg:order-2' : 'lg:order-1'}`}>
+              <div class="relative bg-bg-2 border border-rule rounded-card p-8 md:p-12 overflow-hidden aspect-[5/4] flex items-center justify-center">
+                <div
+                  class="pointer-events-none absolute inset-0 bg-glow-soft opacity-50"
+                  aria-hidden="true"
+                ></div>
+                <div
+                  class="pointer-events-none absolute -bottom-20 -right-20 h-56 w-56 rounded-full bg-gradient-primary opacity-20 blur-3xl"
+                  aria-hidden="true"
+                ></div>
+                <div class="relative flex flex-col items-center gap-6">
+                  <div class="flex h-28 w-28 md:h-32 md:w-32 items-center justify-center rounded-card bg-bg-3 border border-rule shadow-card">
+                    <span class="text-6xl md:text-7xl leading-none" aria-hidden="true">{uc.icon}</span>
+                  </div>
+                  <div class="flex flex-wrap justify-center gap-2 max-w-xs">
+                    {uc.tags.map((tag) => (
+                      <span class="inline-flex items-center rounded-full border border-rule bg-bg/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-ink-2">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Text block */}
+            <div class={`order-2 ${reverse ? 'lg:order-1' : 'lg:order-2'} max-w-prose`}>
+              <h2 class="text-h2-sm md:text-h2 text-ink">{uc.title}</h2>
+              <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">{uc.body}</p>
+              <p class="mt-6 text-small text-ink">
+                <span class="text-eyebrow uppercase text-blue mr-2">Best for</span>
+                <span class="text-ink-2">{uc.bestFor}</span>
+              </p>
+              <div class="mt-8">
+                <Button href={uc.ctaHref} variant="secondary" size="md">{uc.ctaLabel}</Button>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </Section>
+
+  {/* Final CTA */}
+  <Section bg="default" id="cta" className="relative overflow-hidden">
+    <div
+      class="pointer-events-none absolute inset-0 bg-glow-soft opacity-60"
+      aria-hidden="true"
+    ></div>
+    <div class="relative reveal text-center max-w-3xl mx-auto">
+      <h2 class="text-h2-sm md:text-h2 text-ink">Ready to See Pricing?</h2>
+      <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+        Three tiers. One-time payment. CSV in 60 seconds.
+      </p>
+      <div class="mt-8 flex justify-center">
+        <Button href="/pricing#products" variant="primary" size="lg">View Pricing →</Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,109 @@
+---
+import { NAV_LINKS, SITE } from '../lib/site';
+
+const { pathname } = Astro.url;
+---
+
+<header class="sticky top-0 z-50 backdrop-blur-md bg-bg/80 border-b border-rule">
+  <div class="max-w-content mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2 font-bold text-ink text-lg tracking-tight">
+      <span aria-hidden="true" class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-gradient-primary text-white text-sm font-bold">S</span>
+      <span>{SITE.name}</span>
+    </a>
+
+    <nav aria-label="Primary" class="desktop-only">
+      <ul class="flex items-center gap-1">
+        {NAV_LINKS.map((link) => {
+          const isActive = pathname === link.href || pathname === link.href + '/';
+          return (
+            <li>
+              <a
+                href={link.href}
+                class={`px-3 py-2 text-small rounded-md transition-colors ${isActive ? 'text-ink' : 'text-ink-2 hover:text-ink'}`}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="desktop-only">
+      <a
+        href="/pricing#products"
+        class="inline-flex items-center gap-1.5 px-4 h-10 rounded-btn bg-gradient-primary text-white text-small font-semibold shadow-btn hover:shadow-btn-hover transition-shadow"
+      >
+        Get Started
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <button
+      type="button"
+      class="mobile-only inline-flex items-center justify-center h-10 w-10 rounded-md border border-rule text-ink"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      id="mobile-menu-toggle"
+    >
+      <svg class="menu-icon-open" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+      <svg class="menu-icon-close hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="mobile-only hidden border-t border-rule bg-bg-2">
+    <nav aria-label="Mobile" class="px-6 py-4">
+      <ul class="flex flex-col gap-1">
+        {NAV_LINKS.map((link) => (
+          <li>
+            <a href={link.href} class="block px-2 py-3 text-ink text-body-sm border-b border-rule-2">
+              {link.label}
+            </a>
+          </li>
+        ))}
+        <li class="pt-3">
+          <a
+            href="/pricing#products"
+            class="block text-center px-4 py-3 rounded-btn bg-gradient-primary text-white font-semibold"
+          >
+            Get Started →
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = toggle?.querySelector('.menu-icon-open');
+  const iconClose = toggle?.querySelector('.menu-icon-close');
+
+  toggle?.addEventListener('click', () => {
+    if (!menu) return;
+    const isHidden = menu.classList.contains('hidden');
+    if (isHidden) {
+      menu.classList.remove('hidden');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Close menu');
+      iconOpen?.classList.add('hidden');
+      iconClose?.classList.remove('hidden');
+    } else {
+      menu.classList.add('hidden');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
+      iconOpen?.classList.remove('hidden');
+      iconClose?.classList.add('hidden');
+    }
+  });
+</script>

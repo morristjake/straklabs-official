@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import EyebrowText from '../components/EyebrowText.astro';
+import CSVPreview from '../components/CSVPreview.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import Card from '../components/Card.astro';
+import StatCard from '../components/StatCard.astro';
+import Button from '../components/Button.astro';
+
+const csvRows = [
+  { company: 'Crown Commercial PM', city: 'Los Angeles', contact: '[REDACTED]', title: 'CEO', emailStatus: 'Verified', linkedin: 'View Profile' },
+  { company: 'HC&M Commercial Properties', city: 'San Francisco', contact: '[REDACTED]', title: 'President', emailStatus: 'Verified', linkedin: 'View Profile' },
+  { company: 'Gallaway Commercial', city: 'Sacramento', contact: '[REDACTED]', title: 'President', emailStatus: 'Verified', linkedin: 'View Profile' },
+  { company: 'Meissner CRE', city: 'San Diego', contact: '[REDACTED]', title: 'VP Business Dev', emailStatus: 'Verified', linkedin: 'View Profile' },
+  { company: 'Pacific Coast Commercial', city: 'San Diego', contact: '[REDACTED]', title: 'Director', emailStatus: 'Verified', linkedin: 'View Profile' },
+];
+
+const dataSources = [
+  {
+    icon: '🗺',
+    title: 'Verified Business Listings',
+    body: 'Google Maps, Yelp, and major business directories with manual verification.',
+  },
+  {
+    icon: '📋',
+    title: 'Industry Association Rosters',
+    body: 'BOMA, IREM, CCIM, state licensing boards, and trade association directories.',
+  },
+  {
+    icon: '🌐',
+    title: 'Company Websites',
+    body: 'Direct extraction from team pages, about pages, and contact pages.',
+  },
+  {
+    icon: '🔍',
+    title: 'Public Records',
+    body: 'Business filings, license databases, and regulatory records.',
+  },
+];
+
+const complianceCards = [
+  {
+    eyebrow: 'CCPA',
+    title: 'California Consumer Privacy Act',
+    body: 'California Consumer Privacy Act compliant. Every contact subject to opt-out requests. We honor removal requests within 30 days.',
+  },
+  {
+    eyebrow: 'CAN-SPAM',
+    title: 'US Anti-Spam',
+    body: 'All contacts are business-use only. Recipients may unsubscribe from your campaigns per CAN-SPAM requirements — your responsibility as the sender.',
+  },
+  {
+    eyebrow: 'GDPR',
+    title: 'EU Out of Scope',
+    body: 'Lists are US-focused. We do not include EU contacts. If you need international data, contact us directly.',
+  },
+];
+---
+
+<BaseLayout
+  title="Our Data — StrakLabs"
+  description="What's actually in every StrakLabs B2B lead list: sample CSV, data sources, compliance, and quality metrics. Transparent and ethically-sourced."
+>
+  <!-- Hero -->
+  <Section bg="default" containerClassName="py-20 md:py-28">
+    <div class="max-w-3xl mx-auto text-center reveal">
+      <EyebrowText>Data Quality</EyebrowText>
+      <h1 class="mt-4 text-display-sm md:text-display text-ink">
+        What's Actually in Every List
+      </h1>
+      <p class="mt-5 text-body-sm md:text-body text-ink-2 leading-relaxed">
+        Transparency over hype. Here's exactly what you get and how we get it.
+      </p>
+    </div>
+  </Section>
+
+  <!-- CSV Preview -->
+  <Section bg="alt" id="sample">
+    <SectionHeading
+      title="Sample Output Format"
+      sub="Real CSV columns, redacted sample data."
+      align="center"
+    />
+    <div class="mt-10 md:mt-12 reveal">
+      <CSVPreview
+        rows={csvRows}
+        caption="Real CSV ships with names and email addresses unredacted. Phone numbers included where publicly available."
+      />
+    </div>
+  </Section>
+
+  <!-- Data Sources -->
+  <Section bg="default" id="sources">
+    <SectionHeading
+      title="Where Our Data Comes From"
+      sub="Public, ethically-sourced, compliance-ready."
+      align="center"
+    />
+    <div class="mt-10 md:mt-12">
+      <FeatureGrid features={dataSources} columns={4} />
+    </div>
+    <p class="mt-10 max-w-2xl mx-auto text-center text-small text-ink-3 italic reveal">
+      We do not scrape LinkedIn at scale. We do not buy recycled data. We do not enrich from breached databases.
+    </p>
+  </Section>
+
+  <!-- Compliance -->
+  <Section bg="alt" id="compliance">
+    <SectionHeading title="Compliance Built In" align="center" />
+    <div class="mt-10 md:mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+      {complianceCards.map((c) => (
+        <Card className="reveal">
+          <div class="text-eyebrow uppercase text-blue">{c.eyebrow}</div>
+          <h3 class="mt-3 text-h3-sm md:text-h3 text-ink">{c.title}</h3>
+          <p class="mt-3 text-small text-ink-2 leading-relaxed">{c.body}</p>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Quality Metrics -->
+  <Section bg="default" id="quality">
+    <SectionHeading title="Quality, In Numbers" align="center" />
+    <div class="mt-10 md:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 reveal">
+      <StatCard value="<5%" label="Bounce rate guaranteed" />
+      <StatCard value="85%+" label="Named decision-makers" />
+      <StatCard value="30 days" label="Maximum data age before re-verification" />
+      <StatCard value="100%" label="Hand-verified, never outsourced" />
+    </div>
+    <p class="mt-8 max-w-2xl mx-auto text-center text-small text-ink-3 reveal">
+      These are the standards we hold ourselves to. If a list falls below these standards on your end, the guarantee triggers.
+    </p>
+  </Section>
+
+  <!-- Final CTA -->
+  <Section bg="alt" id="cta">
+    <div class="max-w-2xl mx-auto text-center reveal">
+      <h2 class="text-h2-sm md:text-h2 text-ink">See What's Available</h2>
+      <p class="mt-4 text-body-sm md:text-body text-ink-2 leading-relaxed">
+        Browse current niches and pricing.
+      </p>
+      <div class="mt-8 flex justify-center">
+        <Button href="/pricing" variant="primary" size="lg">View Pricing →</Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

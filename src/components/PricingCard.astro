@@ -1,0 +1,71 @@
+---
+import Button from './Button.astro';
+
+export interface Props {
+  name: string;
+  price: string;
+  badge?: string;
+  description: string;
+  features: string[];
+  ctaLabel: string;
+  ctaHref: string;
+  featured?: boolean;
+}
+
+const {
+  name,
+  price,
+  badge,
+  description,
+  features,
+  ctaLabel,
+  ctaHref,
+  featured = false,
+} = Astro.props;
+---
+
+<div
+  class={`relative flex flex-col rounded-card p-8 bg-bg-2 border ${
+    featured
+      ? 'border-blue/70 shadow-[0_0_0_1px_rgba(99,102,241,0.4),0_30px_80px_-20px_rgba(99,102,241,0.45)]'
+      : 'border-rule'
+  }`}
+>
+  {featured && (
+    <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-eyebrow uppercase text-white bg-gradient-primary shadow-btn">
+      Most Popular
+    </div>
+  )}
+
+  {badge && (
+    <div class="text-eyebrow uppercase text-blue mb-2">{badge}</div>
+  )}
+
+  <h3 class="text-h3 text-ink">{name}</h3>
+  <p class="mt-1 text-small text-ink-2">{description}</p>
+
+  <div class="mt-6 flex items-baseline gap-1">
+    <span class="text-4xl md:text-5xl font-bold tracking-tight text-ink">{price}</span>
+    <span class="text-small text-ink-3">one-time</span>
+  </div>
+
+  <ul class="mt-6 flex flex-col gap-3 text-small text-ink-2">
+    {features.map((f) => (
+      <li class="flex items-start gap-2">
+        <svg aria-hidden="true" class="mt-0.5 flex-shrink-0 text-green" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span>{f}</span>
+      </li>
+    ))}
+  </ul>
+
+  <div class="mt-8">
+    <Button
+      href={ctaHref}
+      variant={featured ? 'primary' : 'secondary'}
+      size="lg"
+      className="w-full"
+    >
+      {ctaLabel}
+    </Button>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+---
+export interface Props {
+  as?: string;
+  className?: string;
+}
+const { as = 'span', className = '' } = Astro.props;
+const Tag = as as any;
+---
+
+<Tag class={`gradient-text ${className}`}>
+  <slot />
+</Tag>
