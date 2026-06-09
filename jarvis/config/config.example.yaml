@@ -1,0 +1,61 @@
+# Jarvis configuration. Copy to config.yaml and edit. Every key is optional —
+# anything omitted falls back to a sensible default for an RTX 2070 (8GB) PC.
+
+models:
+  tiers:
+    local_fast:    { backend: ollama,     model: "qwen2.5:7b-instruct-q4_K_M" }
+    local_vision:  { backend: ollama,     model: "moondream" }
+    cloud_smart:   { backend: openrouter, model: "anthropic/claude-sonnet-4.5" }
+    cloud_vision:  { backend: openrouter, model: "qwen/qwen2.5-vl-72b-instruct" }
+  ollama_base_url: "http://localhost:11434/v1"
+  embedding_model: "nomic-embed-text"
+
+routing:
+  default_tier: local_fast
+  escalate_after_malformed_calls: 2   # local model fumbles tool calls twice -> cloud
+  escalate_after_failed_steps: 2      # computer-use verifier fails twice -> cloud
+  cloud_min_plan_steps: 4             # plans this long start on cloud directly
+  local_only_globs:                   # content matching these never leaves the machine
+    - "**/.ssh/**"
+    - "**/secrets/**"
+    - "**/*.env"
+
+voice:
+  enabled: true
+  sample_rate: 16000
+  push_to_talk_hotkey: "<ctrl>+<alt>+j"
+  wakeword: { enabled: true, model: hey_jarvis, threshold: 0.5 }
+  stt:
+    model: small.en
+    device: cpu          # cpu keeps all 8GB VRAM for the LLM; switch to cuda if you prefer
+    compute_type: int8
+    vad_silence_ms: 700
+  tts:
+    engine: kokoro       # kokoro (local) | edge (free cloud) | none
+    voice: am_michael
+    speed: 1.0
+
+safety:
+  confirm_timeout_s: 15
+  dry_run: false                       # true = narrate actions without executing
+  kill_switch_hotkey: "<ctrl>+<alt>+<space>"
+  max_steps_per_task: 25
+  max_minutes_per_task: 5
+  workspace_dir: "~/JarvisWorkspace"   # writes here are auto-approved
+  blocked_window_patterns: ["*password*", "*1Password*", "*KeePass*", "*Bitwarden*"]
+  blocked_url_patterns: ["*bank*", "*paypal.com*"]
+
+memory:
+  db_path: "~/.jarvis/memory.db"
+  top_k: 5
+  auto_capture: true
+
+hud:
+  enabled: true
+  opacity: 0.92
+  width: 420
+  anchor: top-right
+
+web:
+  search_provider: duckduckgo   # duckduckgo | brave (needs BRAVE_API_KEY) | searxng
+  browser_headless: false
